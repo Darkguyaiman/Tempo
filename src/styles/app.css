@@ -10,7 +10,7 @@
 @import './dashboard.css';
 @import './deletion.css';
 @import './timetable-grid.css';
-@import './loadledger.css';
+@import './tempo.css';
 @import './theme-dark.css';
 @source '../views';
 @source '../client';

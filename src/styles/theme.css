@@ -1,4 +1,4 @@
-/* French bakery calendar palette, applied to the inherited Q-Reward geometry. */
+/* Tempo's warm calendar palette and shared theme tokens. */
 @theme static {
   --font-sans: "Manrope Variable", sans-serif;
   /* espresso crema: primary actions, active navigation and figures */

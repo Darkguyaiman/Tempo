@@ -9,9 +9,9 @@ export const env = {
 export const databaseOptions = {
   host: process.env.DB_HOST || '127.0.0.1',
   port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'loadledger',
+  user: process.env.DB_USER || 'tempo',
   password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'loadledger',
+  database: process.env.DB_NAME || 'tempo',
   charset: 'utf8mb4',
   timezone: '+08:00',
   dateStrings: true,

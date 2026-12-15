@@ -1,9 +1,9 @@
 {
-  "name": "loadledger",
+  "name": "tempo",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "LoadLedger: semesters, classes, lecturer loading and compounding credit balances",
+  "description": "Tempo: semesters, classes, lecturer loading and compounding credit balances",
   "engines": {
     "node": ">=22"
   },

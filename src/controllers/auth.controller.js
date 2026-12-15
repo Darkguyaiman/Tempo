@@ -11,7 +11,7 @@ export function loginPage(req, res) { if (req.user) return res.redirect('/'); re
 export async function login(req, res) {
   const email = String(req.body.email || '').trim().toLowerCase().slice(0, 190);
   const password = String(req.body.password || '').slice(0, 200);
-  const user = await findByEmail(email); dummyHash ||= await hashPassword('LoadLedger-constant-time-unknown-user');
+  const user = await findByEmail(email); dummyHash ||= await hashPassword('Tempo-constant-time-unknown-user');
   const valid = await verifyPassword(password, user?.password_hash || dummyHash);
   if (!user || !valid) return res.status(401).render('pages/account/login', { title: 'Sign in', error: 'Email or password is incorrect.' });
   await new Promise((resolve, reject) => req.session.regenerate(error => error ? reject(error) : resolve()));
@@ -22,7 +22,7 @@ export async function login(req, res) {
 }
 export async function logout(req, res) {
   await new Promise((resolve, reject) => req.session.destroy(error => error ? reject(error) : resolve()));
-  res.clearCookie('loadledger.sid'); res.redirect('/login');
+  res.clearCookie('tempo.sid'); res.redirect('/login');
 }
 
 export async function accountPage(req, res) { res.render('pages/account/profile', { title: 'Your account', description: 'Your profile picture, sign-in details and password.', hasPhoto: await hasPhoto(req.user.id) }); }

@@ -36,7 +36,7 @@ export async function runDatabase(
       throw error;
     });
   const lockName =
-    "ll-schema:" +
+    "tempo-schema:" +
     createHash("sha256").update(options.database).digest("hex").slice(0, 48);
   let locked = false;
   try {
@@ -115,7 +115,7 @@ export async function runDatabase(
       count++;
     }
     log(count ? `Applied ${count} migration(s).` : "No pending migrations.");
-    if (schema) log("LoadLedger schema is up to date.");
+    if (schema) log("Tempo schema is up to date.");
   } finally {
     try {
       if (locked)

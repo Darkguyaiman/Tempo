@@ -48,7 +48,7 @@ export function createApp() {
   app.get('/health', async (req, res) => { try { await query('SELECT 1'); res.json({ status: 'ok' }); } catch { res.status(503).json({ status: 'unavailable' }); } });
   app.use(express.json({ limit: '4mb' }));
   app.use(express.urlencoded({ extended: false, limit: '256kb', parameterLimit: 2000 }));
-  app.use(session({ name: 'loadledger.sid', secret: env.sessionSecret, store: new MySQLSessionStore(), resave: false, saveUninitialized: false, rolling: true, cookie: { httpOnly: true, sameSite: 'lax', secure: env.production, maxAge: SESSION_IDLE_TIMEOUT_MS } }));
+  app.use(session({ name: 'tempo.sid', secret: env.sessionSecret, store: new MySQLSessionStore(), resave: false, saveUninitialized: false, rolling: true, cookie: { httpOnly: true, sameSite: 'lax', secure: env.production, maxAge: SESSION_IDLE_TIMEOUT_MS } }));
   app.use(authentication);
   // Forms submitted by form-feedback.js expect JSON instead of a redirect.
   app.use((req, res, next) => {

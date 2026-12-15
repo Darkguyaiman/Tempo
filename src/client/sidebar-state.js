@@ -10,12 +10,12 @@
   const collapse = sidebar.querySelector('[data-collapse-sidebar]');
   const groups = [...sidebar.querySelectorAll('[data-nav-group]')];
   const toggleAll = sidebar.querySelector('[data-toggle-all]');
-  const key = `loadledger.navigation.${sidebar.dataset.userId}`;
+  const key = `tempo.navigation.${sidebar.dataset.userId}`;
   let state = {};
   try { state = JSON.parse(sessionStorage.getItem(key)) || {}; } catch {}
   if (typeof state !== 'object' || Array.isArray(state)) state = {};
   shell.classList.add('sidebar-restoring');
-  try { shell.classList.toggle('sidebar-collapsed', localStorage.getItem('loadledger.sidebar') === 'collapsed'); } catch {}
+  try { shell.classList.toggle('sidebar-collapsed', localStorage.getItem('tempo.sidebar') === 'collapsed'); } catch {}
   function syncCollapse() {
     const collapsed = shell.classList.contains('sidebar-collapsed');
     collapse?.setAttribute('aria-expanded', String(!collapsed));
@@ -89,7 +89,7 @@
     const collapsed = shell.classList.toggle('sidebar-collapsed');
     hideNavTip();
     syncCollapse();
-    try { localStorage.setItem('loadledger.sidebar', collapsed ? 'collapsed' : 'expanded'); } catch {}
+    try { localStorage.setItem('tempo.sidebar', collapsed ? 'collapsed' : 'expanded'); } catch {}
   });
   toggleAll?.addEventListener('click', () => {
     const expanded = !groups.some(b => b.getAttribute('aria-expanded') === 'true');

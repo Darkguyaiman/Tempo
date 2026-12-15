@@ -1,5 +1,5 @@
 // Light / dark switch. The choice is saved per browser; without one, the device setting is followed.
-const KEY = 'loadledger.theme';
+const KEY = 'tempo.theme';
 const COLORS = { light: '#875042', dark: '#16110f' };
 const root = document.documentElement;
 const systemDark = matchMedia('(prefers-color-scheme: dark)');

@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { pool, transaction } from '../src/config/database.js';
 import { hashPassword } from '../src/lib/password.js';
 
-export const DEMO_PASSWORD = 'LoadLedger-Demo-2026!';
+export const DEMO_PASSWORD = 'Tempo-Demo-2026!';
 
 // Rooms from the August 2025 class timetable. MS Teams rooms are online and never clash.
 const ROOMS = [
@@ -32,11 +32,11 @@ export async function seedDemo() {
     for (const [code, type, capacity] of ROOMS) await run('INSERT IGNORE INTO rooms(code,room_type,capacity,online) VALUES (?,?,?,FALSE)', [code, type, capacity]);
     for (let n = 1; n <= 15; n++) await run('INSERT IGNORE INTO rooms(code,room_type,capacity,online) VALUES (?,?,?,TRUE)', [`MS Team ${n}`, 'Online', 100]);
 
-    const superAdmin = await run("INSERT INTO users(name,email,password_hash,role) VALUES ('Registry Super Admin','super@loadledger.test',?,'super_admin')", [password]);
+    const superAdmin = await run("INSERT INTO users(name,email,password_hash,role) VALUES ('Registry Super Admin','super@tempo.test',?,'super_admin')", [password]);
     const actor = superAdmin.insertId;
-    const management = await run("INSERT INTO users(name,email,password_hash,role,created_by) VALUES ('Academic Management','management@loadledger.test',?,'management',?)", [password, actor]);
-    const stlAdmin = await run("INSERT INTO users(name,email,password_hash,role,created_by) VALUES ('STL & SOB Programme Admin','admin.stl@loadledger.test',?,'admin',?)", [password, management.insertId]);
-    const sitAdmin = await run("INSERT INTO users(name,email,password_hash,role,created_by) VALUES ('SIT Programme Admin','admin.sit@loadledger.test',?,'admin',?)", [password, management.insertId]);
+    const management = await run("INSERT INTO users(name,email,password_hash,role,created_by) VALUES ('Academic Management','management@tempo.test',?,'management',?)", [password, actor]);
+    const stlAdmin = await run("INSERT INTO users(name,email,password_hash,role,created_by) VALUES ('STL & SOB Programme Admin','admin.stl@tempo.test',?,'admin',?)", [password, management.insertId]);
+    const sitAdmin = await run("INSERT INTO users(name,email,password_hash,role,created_by) VALUES ('SIT Programme Admin','admin.sit@tempo.test',?,'admin',?)", [password, management.insertId]);
     for (const [user, code] of [[stlAdmin.insertId, 'STL'], [stlAdmin.insertId, 'SOB'], [sitAdmin.insertId, 'SIT']]) {
       await run('INSERT INTO admin_schools(user_id,school_id,assigned_by) VALUES (?,?,?)', [user, schoolIds[code], management.insertId]);
     }
@@ -70,7 +70,7 @@ export async function seedDemo() {
     }
 
     const amru = lecturerIds.DRAMRU;
-    if (amru) await run("INSERT INTO users(name,email,password_hash,role,lecturer_id,created_by) VALUES ('Dr Amru','amru@loadledger.test',?,'lecturer',?,?)", [password, amru, sitAdmin.insertId]);
+    if (amru) await run("INSERT INTO users(name,email,password_hash,role,lecturer_id,created_by) VALUES ('Dr Amru','amru@tempo.test',?,'lecturer',?,?)", [password, amru, sitAdmin.insertId]);
     await run("INSERT INTO audit_log(actor_id,action,entity_type,entity_id,details) VALUES (?,'seeded','semester',?,?)", [actor, august.insertId, JSON.stringify({ source: data.source, classes: data.classes.length, lecturers: data.lecturers.length })]);
   });
   console.log(`Seeded ${data.lecturers.length} lecturers, ${data.subjects.length} subjects and ${data.classes.length} classes.`);

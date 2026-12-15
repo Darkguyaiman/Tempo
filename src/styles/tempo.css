@@ -1,4 +1,4 @@
-/* LoadLedger components, built on the inherited Q-Reward geometry and the French bakery palette. */
+/* Tempo components and shared application layouts. */
 @layer components {
   /* Shell additions */
   .badge-semester { gap: 5px; color: var(--color-primary); background: var(--color-secondary); }

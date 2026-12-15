@@ -1,4 +1,4 @@
--- LoadLedger baseline schema. Safe to re-run: every statement is idempotent.
+-- Tempo baseline schema. Safe to re-run: every statement is idempotent.
 -- Only lecturer accounts carry lecturer_id; the app enforces this (MySQL forbids a CHECK on an FK column with SET NULL).
 -- Credits are DECIMAL(6,2); balances are derived from per-semester loads and
 -- snapshotted when a semester closes.
