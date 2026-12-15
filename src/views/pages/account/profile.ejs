@@ -1,0 +1,52 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<section class="panel profile-panel" aria-labelledby="profile-title">
+  <div class="panel-heading"><h2 id="profile-title">Profile</h2></div>
+  <form method="post" action="/account/photo" enctype="multipart/form-data" class="profile-row" data-profile-photo>
+    <input id="profile-photo-input" class="sr-only" type="file" name="photo" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-describedby="photo-hint">
+    <div class="profile-photo" data-avatar-preview>
+      <%- include('../../partials/avatar', { large: true }) %>
+      <img class="profile-photo-preview" alt="" width="72" height="72">
+    </div>
+    <div class="profile-identity">
+      <strong><%= user.name %></strong>
+      <span class="profile-note" data-photo-note><%= hasPhoto ? 'Profile photo' : 'Blobatar, generated for your account' %></span>
+      <small id="photo-hint" class="profile-hint">JPG, PNG or WebP, up to 5 MB.<span class="profile-drop-hint"> You can also drop a picture here.</span></small>
+    </div>
+    <div class="profile-actions">
+      <div class="profile-actions-set" data-photo-idle>
+        <button type="button" class="button" data-photo-choose><%= hasPhoto ? 'Change photo' : 'Upload photo' %></button>
+        <% if (hasPhoto) { %>
+          <button class="button button-quiet" type="submit" form="profile-photo-remove" data-confirm="Remove your photo and go back to your Blobatar?">Remove</button>
+        <% } %>
+      </div>
+      <div class="profile-actions-set" data-photo-pending inert>
+        <button type="button" class="button button-quiet" data-photo-cancel>Cancel</button>
+        <button type="submit" class="button button-primary">Save photo</button>
+      </div>
+    </div>
+    <p class="profile-photo-status sr-only" role="status" aria-live="polite"></p>
+  </form>
+  <% if (hasPhoto) { %>
+    <form id="profile-photo-remove" method="post" action="/account/photo/remove" hidden><input type="hidden" name="_csrf" value="<%= csrf %>"></form>
+  <% } %>
+  <dl class="detail-list profile-details">
+    <div><dt>Email</dt><dd><%= user.email %></dd></div>
+    <div><dt>Access role</dt><dd><%= roleLabels[user.role] %></dd></div>
+    <% if (user.role === 'admin') { %><div><dt>Schools you manage</dt><dd><%= user.schoolIds.length ? user.schoolIds.length + ' assigned' : 'None yet. Ask Management to assign schools.' %></dd></div><% } %>
+    <% if (user.role === 'lecturer') { %><div><dt>Lecturer profile</dt><dd><%= user.lecturer_id ? 'Linked' : 'Not linked yet' %></dd></div><% } %>
+  </dl>
+</section>
+<form method="post" action="/account/password" class="panel reward-form account-password-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <section class="form-section">
+    <div class="form-section-heading"><h2>Change password</h2><p>Use at least 12 characters. Other signed-in devices will be signed out.</p></div>
+    <div class="form-grid">
+      <%- include('../../partials/field', { name: 'current_password', label: 'Current password', type: 'password', minlength: 1 }) %>
+      <%- include('../../partials/field', { name: 'password', label: 'New password', type: 'password' }) %>
+      <%- include('../../partials/field', { name: 'confirm_password', label: 'Confirm new password', type: 'password' }) %>
+    </div>
+  </section>
+  <div class="form-actions"><button class="button button-primary" type="submit"><%- include('../../partials/icon', { name: 'key-round', size: 18 }) %>Update password</button></div>
+</form>
+<%- include('../../partials/foot') %>

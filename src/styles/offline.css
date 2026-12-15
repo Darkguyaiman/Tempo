@@ -1,0 +1,9 @@
+:root{color-scheme:light dark;--bg:#fbf8f3;--text:#361915;--muted:#736d58;--accent:#875042;--on-accent:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#16110f;--text:#f2e8e1;--muted:#b4aa96;--accent:#e0a48d;--on-accent:#2a1611}}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:16px/1.6 "Manrope Variable",system-ui,sans-serif}
+main{padding:32px;max-width:420px;text-align:center}
+img{border-radius:16px}
+h1{font-size:28px;letter-spacing:-.03em;margin:20px 0 8px}
+p{color:var(--muted);margin:0 0 24px}
+a{display:inline-block;background:var(--accent);color:var(--on-accent);padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700}
+a:focus-visible{outline:3px solid var(--text);outline-offset:4px}

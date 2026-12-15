@@ -1,0 +1,33 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { action: user.isManager ? { href: '/semesters/new', label: 'New semester', icon: 'plus' } : null }) %>
+<p class="policy-note"><%- include('../../partials/icon', { name: 'info', size: 18 }) %><span>Balances carry forward in date order. Close semesters oldest first; closing freezes every lecturer’s figures so later edits cannot change history.</span></p>
+<section class="panel">
+  <% if (semesters.length) { %>
+    <div class="table-wrap">
+      <table data-controls-skip>
+        <thead><tr><th>Semester</th><th>Dates</th><th class="numeric">Required</th><th class="numeric">Classes</th><th class="numeric">Lecturers loaded</th><th class="numeric">Credits loaded</th><th>Status</th><th class="table-actions">Actions</th></tr></thead>
+        <tbody>
+          <% for (const s of semesters) { %>
+            <tr>
+              <td><a class="table-link" href="/semesters/<%= s.id %>"><%= s.code %></a><span class="cell-subtitle"><%= s.name %></span></td>
+              <td><%= formatDate(s.start_date) %> – <%= formatDate(s.end_date) %></td>
+              <td class="numeric"><%= credits(s.required_credits) %><span class="cell-subtitle">Part-time <%= credits(s.part_time_required_credits) %></span></td>
+              <td class="numeric"><%= s.class_count %></td>
+              <td class="numeric"><%= s.lecturer_count %></td>
+              <td class="numeric"><%= credits(s.loaded_credits) %></td>
+              <td><%- include('../../partials/status', { status: s.status }) %></td>
+              <td class="table-actions">
+                <a class="icon-button table-action" href="/semesters/<%= s.id %>" aria-label="Open <%= s.code %>"><%- include('../../partials/icon', { name: 'eye', size: 18 }) %></a>
+                <% if (user.isManager && s.status !== 'closed') { %><a class="icon-button table-action" href="/semesters/<%= s.id %>/edit" aria-label="Edit <%= s.code %>"><%- include('../../partials/icon', { name: 'pencil', size: 18 }) %></a><% } %>
+                <%- include('../../partials/delete-link', { type: 'semester', id: s.id, label: s.code }) %>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <%- include('../../partials/empty', { icon: 'calendar-range', heading: 'No semesters yet', message: user.isManager ? 'Create the first semester to start building classes.' : 'Management has not created a semester yet.', href: user.isManager ? '/semesters/new' : null, label: 'New semester' }) %>
+  <% } %>
+</section>
+<%- include('../../partials/foot') %>

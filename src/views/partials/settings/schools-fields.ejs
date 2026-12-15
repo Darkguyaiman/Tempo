@@ -1,0 +1,4 @@
+<% const r = record || { active: 1 }; %>
+<%- include('../field', { name: 'code', label: 'Code', value: r.code, maxlength: 20, hint: 'Short label, e.g. STL.' }) %>
+<%- include('../field', { name: 'name', label: 'School name', value: r.name, maxlength: 160 }) %>
+<label class="field checkbox-field"><span>Status</span><span class="checkbox-line"><input type="checkbox" name="active" value="1" <%= r.active ? 'checked' : '' %>> Active school</span></label>

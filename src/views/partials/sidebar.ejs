@@ -1,0 +1,76 @@
+<div class="sidebar-backdrop" data-close-sidebar hidden></div>
+<aside class="sidebar" id="sidebar" data-user-id="<%= user.id %>" aria-label="Main navigation">
+  <div class="sidebar-header">
+    <a class="brand" href="/" aria-label="<%= appName %>">
+      <img class="brand-mark" src="/assets/tempo-mark.png?v=tempo-original-3" width="48" height="48" alt="">
+      <span><%= appName %></span>
+    </a>
+    <button class="icon-button sidebar-collapse" type="button" data-collapse-sidebar aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar"><%- include('icon', { name: 'panel-left-close' }) %></button>
+  </div>
+  <div class="nav-groups-toggle-bar">
+    <button class="nav-groups-toggle-all" data-toggle-all>
+      <%- include('icon', { name: 'fold-vertical', size: 14 }) %>
+      <span>Collapse all</span>
+    </button>
+  </div>
+  <nav class="navigation">
+    <% for (const [index, section] of navigation.entries()) { %>
+      <div class="nav-group">
+        <button class="nav-group-name" type="button" data-nav-group aria-expanded="true" aria-controls="nav-group-<%= index %>">
+          <span><%= section.group %></span>
+          <%- include('icon', { name: 'chevron-down', size: 14 }) %>
+        </button>
+        <div class="nav-group-links" id="nav-group-<%= index %>">
+          <div class="nav-group-items">
+            <% for (const item of section.items) {
+                 const active = path === item.href || (item.href !== '/' && path.startsWith(item.href + '/')) || (item.href === '/settings' && path.startsWith('/delete/')); %>
+              <a class="nav-link<%= active ? ' is-active' : '' %>" href="<%= item.href %>" aria-label="<%= item.label %>" data-nav-tip="<%= item.label %>" <%- active ? 'aria-current="page"' : '' %>>
+                <%- include('icon', { name: item.icon, size: 19 }) %>
+                <span><%= item.label %></span>
+              </a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </nav>
+  <div class="sidebar-install" data-install-container hidden>
+    <button type="button" class="nav-link sidebar-install-button" data-install-app aria-label="Install app" data-nav-tip="Install app" aria-controls="install-help" aria-expanded="false" aria-haspopup="dialog">
+      <%- include('icon', { name: 'download', size: 19 }) %>
+      <span>Install app</span>
+    </button>
+  </div>
+  <div class="sidebar-user">
+    <button type="button" class="sidebar-user-trigger" popovertarget="sidebar-user-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="sidebar-user-menu" aria-label="Account menu for <%= user.name %>">
+      <%- include('avatar') %>
+      <span class="sidebar-user-identity">
+        <strong><%= user.name %></strong>
+        <span><%= roleLabels[user.role] %></span>
+      </span>
+      <%- include('icon', { name: 'chevrons-up-down', size: 16 }) %>
+    </button>
+    <div id="sidebar-user-menu" class="sidebar-user-menu" popover="auto" role="menu" aria-label="Account menu">
+      <div class="sidebar-user-label" role="presentation">
+        <%- include('avatar') %>
+        <div class="sidebar-user-identity">
+          <strong><%= user.name %></strong>
+          <span><%= user.email %></span>
+        </div>
+      </div>
+      <hr role="separator">
+      <a class="sidebar-user-action" href="/account" role="menuitem" tabindex="-1"><%- include('icon', { name: 'user-round', size: 16 }) %>Your account</a>
+      <button type="button" class="sidebar-user-action theme-toggle" role="menuitemcheckbox" aria-checked="false" tabindex="-1" data-theme-toggle>
+        <span data-theme-icon="moon"><%- include('icon', { name: 'moon', size: 16 }) %></span>
+        <span data-theme-icon="sun"><%- include('icon', { name: 'sun', size: 16 }) %></span>
+        <span class="theme-toggle-label">Dark mode</span>
+        <span class="theme-switch" aria-hidden="true"></span>
+      </button>
+      <hr role="separator">
+      <form method="post" action="/logout" role="none" data-native-submit>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button type="submit" class="sidebar-user-action" role="menuitem" tabindex="-1"><%- include('icon', { name: 'log-out', size: 16 }) %>Sign out</button>
+      </form>
+    </div>
+  </div>
+</aside>
+<script src="/assets/sidebar-state.js"></script>

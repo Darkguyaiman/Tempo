@@ -1,0 +1,30 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { semesterPicker: true }) %>
+<section class="panel">
+  <% if (classes.length) { %>
+    <%- include('../../partials/table-controls') %>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Class</th><th data-filter="select">Mode</th><th class="numeric">Credits</th><th class="numeric">Students</th><th>Schedule</th><th>Room</th><th>Co-teachers</th><th>Status</th></tr></thead>
+        <tbody>
+          <% for (const cls of classes) { %>
+            <tr class="<%= cls.status === 'cancelled' ? 'is-muted' : '' %>">
+              <td><span class="cell-title"><%= cls.subject_code %><%= cls.section ? ' · ' + cls.section : '' %></span><span class="cell-subtitle"><%= cls.subject_name %><%= cls.programmes ? ' · ' + cls.programmes : '' %></span></td>
+              <td><%= MODES[cls.mode] %></td>
+              <td class="numeric"><%= credits(cls.credited) %></td>
+              <td class="numeric"><%= cls.student_count %></td>
+              <td><%= schedule(cls) %></td>
+              <td><%= cls.room_code || '—' %></td>
+              <td><%= cls.co_teachers || '—' %></td>
+              <td><%- include('../../partials/status', { status: cls.status }) %></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <%- include('../../partials/table-pagination') %>
+  <% } else { %>
+    <%- include('../../partials/empty', { icon: 'presentation', heading: 'No classes this semester', message: 'Classes appear here once your school loads you into them.' }) %>
+  <% } %>
+</section>
+<%- include('../../partials/foot') %>

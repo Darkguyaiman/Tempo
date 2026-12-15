@@ -1,0 +1,133 @@
+/* Dark mode: "espresso after hours". Tokens are only defined here, so light mode keeps the
+   original values through each var(--token, fallback). Screen only: printing stays light. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Tailwind palette tokens */
+    --color-surface: #16110f;
+    --color-secondary: #33241e;
+    --color-navy: #f2e8e1;
+    --color-slate: #b4aa96;
+    --color-primary: #e0a48d;
+    --color-steel: #b6bd92;
+    --color-sky: #7d74a3;
+    --color-white: #1f1815;
+
+    /* Surfaces and lines */
+    --color-card: #1f1815;
+    --color-on-primary: #2a1611;
+    --color-primary-hover: #ecbba7;
+    --line: #342925;
+    --input-line: #4b3c35;
+    --blue-hover: #2a201c;
+    --focus: #e0a48d;
+    --scrollbar-thumb: #4a3b34;
+    --scrollbar-thumb-hover: #6b5649;
+
+    /* Status tones */
+    --tone-page: #1a1411;
+    --tone-hover: #251d1a;
+    --tone-table-head: #2a201c;
+    --tone-warm-tint: #2d221e;
+    --tone-warm-line: #4d332b;
+    --tone-line: #342925;
+    --tone-line-strong: #6a5448;
+    --tone-ink: #f2e8e1;
+    --tone-muted-text: #b4aa96;
+    --tone-espresso-text: #ecbba7;
+    --tone-danger-tint: #3d211b;
+    --tone-danger-text: #f2a593;
+    --tone-success-tint: #262a1d;
+    --tone-success-text: #c8d0a2;
+    --tone-warning-tint: #362c19;
+    --tone-warning-text: #ebd29a;
+    --tone-lavender-tint: #29253a;
+    --tone-lavender-text: #cdc5ec;
+  }
+
+  @layer components {
+    [data-theme="dark"] .sidebar { box-shadow: 0 8px 32px #00000059; }
+    [data-theme="dark"] .sidebar-user-menu { box-shadow: 0 8px 24px #00000080; }
+    [data-theme="dark"] input::placeholder,
+    [data-theme="dark"] textarea::placeholder { color: #8f8574; }
+    [data-theme="dark"] input[readonly] { background: var(--tone-page) !important; }
+    [data-theme="dark"] .button-primary:hover { color: var(--color-on-primary); }
+    [data-theme="dark"] .button-danger,
+    [data-theme="dark"] .deletion-submit { background: #b4513f; border-color: #b4513f; }
+
+    /* Logos drawn for white paper sit on a soft light tile. */
+    [data-theme="dark"] .signin-university { padding: 8px 12px; background: #fbf8f3; border-radius: 10px; }
+
+    /* Timetable blocks keep six distinguishable tones. */
+    [data-theme="dark"] .tt-tone-0 { background: #282c1e; }
+    [data-theme="dark"] .tt-tone-1 { background: #29253a; }
+    [data-theme="dark"] .tt-tone-2 { background: #3b2420; }
+    [data-theme="dark"] .tt-tone-3 { background: #352c1a; }
+    [data-theme="dark"] .tt-tone-4 { background: #1f2a24; }
+    [data-theme="dark"] .tt-tone-5 { background: #33241e; }
+    [data-theme="dark"] .tt-block small { color: var(--muted); }
+    [data-theme="dark"] .day-tabs a[aria-current=page] .tab-count { background: #2a161126; color: var(--color-on-primary); }
+  }
+}
+
+/* Smooth hand-off when the theme is switched (not on first paint). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root.theme-switching,
+  :root.theme-switching *,
+  :root.theme-switching *::before,
+  :root.theme-switching *::after {
+    transition: background-color .25s ease, border-color .25s ease, color .2s ease, fill .2s ease !important;
+  }
+}
+
+/* Theme switch in the account menu. */
+@layer components {
+  .theme-toggle { justify-content: flex-start; }
+  .theme-toggle-label { flex: 1; text-align: left; }
+  .theme-toggle [data-theme-icon] { display: inline-flex; }
+  .theme-toggle [data-theme-icon="sun"] { display: none; }
+  [data-theme="dark"] .theme-toggle [data-theme-icon="sun"] { display: inline-flex; }
+  [data-theme="dark"] .theme-toggle [data-theme-icon="moon"] { display: none; }
+  .theme-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--input-line);
+    transition: background .2s ease;
+  }
+  .theme-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-card, #fff);
+    box-shadow: 0 1px 3px #2a161140;
+    transition: translate .2s ease;
+  }
+  .theme-toggle[aria-checked="true"] .theme-switch { background: var(--color-primary); }
+  .theme-toggle[aria-checked="true"] .theme-switch::after { translate: 14px 0; background: var(--color-on-primary, #fff); }
+}
+
+/* Scrollbar thumb darkens on hover in engines that support the pseudo-elements only. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); background-clip: padding-box; }
+}
+
+/* Circular theme reveal (View Transitions): the new theme is clipped to a growing circle on top of
+   the old one, so turn off the default cross-fade and keep the new snapshot above. */
+:root.theme-revealing::view-transition-old(root),
+:root.theme-revealing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root.theme-revealing::view-transition-old(root) { z-index: 1; }
+:root.theme-revealing::view-transition-new(root) { z-index: 2; }

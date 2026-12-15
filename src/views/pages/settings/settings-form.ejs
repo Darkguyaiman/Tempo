@@ -1,0 +1,21 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<div class="settings-layout">
+  <%- include('../../partials/settings-nav') %>
+  <div class="settings-content">
+    <form method="post" action="/settings/<%= section %><%= record ? '/' + record.id : '' %>" class="panel reward-form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <section class="form-section">
+        <div class="form-section-heading"><h2><%= title %></h2><p>Fields marked with * are required.</p></div>
+        <div class="form-grid">
+          <%- include('../../partials/settings/' + section + '-fields') %>
+        </div>
+      </section>
+      <div class="form-actions">
+        <a class="button" href="/settings/<%= section %>">Cancel</a>
+        <button class="button button-primary" type="submit"><%- include('../../partials/icon', { name: 'check', size: 18 }) %><%= record ? 'Save changes' : config.add %></button>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../../partials/foot') %>

@@ -1,0 +1,17 @@
+<% const r = record || { role: presetLecturer ? 'lecturer' : roles.at(-1)?.value, schoolIds: [], lecturer_id: presetLecturer }; const preset = lecturers.find(l => l.id === presetLecturer); %>
+<%- include('../field', { name: 'name', label: 'Full name', value: r.name || preset?.name, maxlength: 140 }) %>
+<%- include('../field', { name: 'email', label: 'Email', type: 'email', value: r.email || preset?.email, maxlength: 190 }) %>
+<%- include('../field', { name: 'role', label: 'Access role', value: r.role, options: roles }) %>
+<%- include('../field', { name: 'password', label: record ? 'New password' : 'Temporary password', type: 'password', required: !record, hint: record ? 'Leave blank to keep the current password.' : 'At least 12 characters. Share it securely; they can change it under Your account.' }) %>
+<div class="role-section" data-wide="true" data-role-section="lecturer">
+  <%- include('../field', { name: 'lecturer_id', label: 'Lecturer profile', value: r.lecturer_id, required: false, width: true, options: lecturers.map(l => ({ value: l.id, label: l.name + ' · ' + l.school_code })), hint: 'Required for Lecturer accounts. Only profiles without an account are listed.' }) %>
+</div>
+<% if (roles.some(role => role.value === 'admin')) { %>
+<fieldset class="field" data-wide="true" data-role-section="admin">
+  <legend>Schools this admin manages</legend>
+  <div class="choice-grid">
+    <% for (const s of schools) { %><label class="choice"><input type="checkbox" name="school_ids" value="<%= s.id %>" <%= r.schoolIds.includes(s.id) ? 'checked' : '' %>><span><strong><%= s.code %></strong><small><%= s.name %></small></span></label><% } %>
+  </div>
+  <small>Required for Admin accounts. Admins only see and change lecturers, subjects and classes of these schools.</small>
+</fieldset>
+<% } %>

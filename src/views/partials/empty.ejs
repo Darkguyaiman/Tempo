@@ -1,0 +1,8 @@
+<div class="empty-state">
+  <span class="empty-icon"><%- include('icon', { name: locals.icon || 'inbox', size: 28 }) %></span>
+  <h3><%= locals.heading || 'No records found' %></h3>
+  <p><%= locals.message || 'Try a different period or add your first record.' %></p>
+  <% if (locals.href) { %>
+    <a class="button button-primary" href="<%= href %>"><%= label %></a>
+  <% } %>
+</div>

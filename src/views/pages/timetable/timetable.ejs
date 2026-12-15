@@ -1,0 +1,54 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { semesterPicker: true }) %>
+<% if (!semester) { %>
+  <section class="panel"><%- include('../../partials/empty', { icon: 'calendar-range', heading: 'No semesters yet', message: 'The timetable appears once a semester has scheduled classes.' }) %></section>
+<% } else { %>
+  <% const base = (extra) => '/timetable?' + new URLSearchParams(Object.fromEntries(Object.entries({ semester: semester.id, school: schoolId || '', lecturer: user.isStaff ? (lecturerId || '') : '', ...extra }).filter(([, v]) => v !== ''))).toString(); %>
+  <section class="panel timetable-panel">
+    <div class="panel-heading timetable-heading">
+      <nav class="tab-nav day-tabs" aria-label="Day">
+        <% for (const [value, label] of Object.entries(DAYS)) { %>
+          <a href="<%= base({ day: value }) %>" <%- Number(value) === day ? 'aria-current="page"' : '' %>><%= label.slice(0, 3) %><span class="tab-count"><%= dayCounts[value] %></span></a>
+        <% } %>
+      </nav>
+      <% if (user.isStaff) { %>
+        <form class="inline-filters" method="get" action="/timetable" data-auto-submit-form>
+          <input type="hidden" name="semester" value="<%= semester.id %>"><input type="hidden" name="day" value="<%= day %>">
+          <label><span class="sr-only">School</span><select name="school" data-auto-submit aria-label="School"><option value="">All schools</option><% for (const s of schools) { %><option value="<%= s.id %>" <%= schoolId === s.id ? 'selected' : '' %>><%= s.name %></option><% } %></select></label>
+          <label><span class="sr-only">Lecturer</span><select name="lecturer" data-auto-submit aria-label="Lecturer"><option value="">All lecturers</option><% for (const l of lecturers) { %><option value="<%= l.id %>" <%= lecturerId === l.id ? 'selected' : '' %>><%= l.name %></option><% } %></select></label>
+        </form>
+      <% } %>
+    </div>
+    <h2 class="sr-only"><%= DAYS[day] %></h2>
+    <% if (!grid.some(row => row.items.length)) { %>
+      <%- include('../../partials/empty', { icon: 'calendar-days', heading: 'Nothing scheduled on ' + DAYS[day], message: 'Give classes a day, time and room to place them on the timetable.' }) %>
+    <% } %>
+    <div class="timetable-scroll" tabindex="0" aria-label="<%= DAYS[day] %> timetable">
+      <div class="timetable">
+        <div class="tt-row tt-head" aria-hidden="true">
+          <span class="tt-room">Room</span>
+          <% for (const [i, hour] of hours.entries()) { %><span class="tt-hour tt-s-<%= 2 + i * 4 %> tt-w-4"><%= hour % 12 || 12 %><%= hour >= 12 ? 'PM' : 'AM' %></span><% } %>
+        </div>
+        <% for (const row of grid) { %>
+          <div class="tt-row<%= row.first ? '' : ' tt-lane' %>">
+            <span class="tt-room"><% if (row.first) { %><strong><%= row.room ? row.room.code : 'No room' %></strong><small><%= row.room ? row.room.room_type + ' · ' + row.room.capacity : 'Unassigned' %></small><% } %></span>
+            <% for (const cls of row.items) { %>
+              <a class="tt-block tt-tone-<%= (cls.schoolIds[0] || 0) % 6 %> tt-s-<%= cls.col %> tt-w-<%= Math.min(cls.span, 58 - cls.col) %>" href="<%= user.isStaff ? '/classes/' + cls.id : '/my/classes' %>" title="<%= cls.subject_code %> · <%= cls.subject_name %> · <%= timeRange(cls.start_time, cls.end_time) %>">
+                <strong><%= cls.subject_code %><%= cls.section ? ' · ' + cls.section : '' %></strong>
+                <span><%= cls.subject_name %></span>
+                <small><%= timeRange(cls.start_time, cls.end_time) %><%= cls.lecturer_names ? ' · ' + cls.lecturer_names : '' %></small>
+              </a>
+            <% } %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+  <% if (unscheduled.length) { %>
+    <section class="panel section-spacer">
+      <div class="panel-heading"><div><h2>Not yet scheduled</h2><p><%= unscheduled.length %> open classes have no day or time</p></div></div>
+      <% for (const cls of unscheduled.slice(0, 50)) { %><div class="category-row"><div><% if (user.isStaff) { %><a class="table-link" href="/classes/<%= cls.id %>"><%= cls.subject_code %><%= cls.section ? ' · ' + cls.section : '' %></a><% } else { %><span class="cell-title"><%= cls.subject_code %></span><% } %><span class="cell-subtitle"><%= cls.subject_name %> · <%= MODES[cls.mode] %></span></div><span class="muted"><%= cls.lecturer_names || 'No lecturer' %></span></div><% } %>
+    </section>
+  <% } %>
+<% } %>
+<%- include('../../partials/foot') %>

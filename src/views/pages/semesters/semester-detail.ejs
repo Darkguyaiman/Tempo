@@ -1,0 +1,44 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { action: user.isManager && record.status !== 'closed' ? { href: '/semesters/' + record.id + '/edit', label: 'Edit semester', icon: 'pencil' } : null, secondaryAction: { href: '/loading?semester=' + record.id, label: 'Load check', icon: 'gauge' } }) %>
+<%- include('../../partials/stats', { stats: [
+  { label: 'Required credits', value: credits(record.required_credits), icon: 'gauge', note: 'Part-time ' + credits(record.part_time_required_credits) },
+  { label: 'Open classes', value: classes.filter(c => c.status === 'open').length, icon: 'presentation', href: '/classes?semester=' + record.id },
+  { label: 'Credits loaded', value: credits(summary.loaded), icon: 'sigma', note: 'Adjusted target ' + credits(summary.target) },
+  { label: 'In credit debt', value: summary.debt, icon: 'trending-down', tone: summary.debt ? 'danger' : '', href: '/loading?semester=' + record.id + '&status=debt' },
+] }) %>
+<div class="detail-grid">
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Semester details</h2><p><%= record.code %></p></div><%- include('../../partials/status', { status: record.status }) %></div>
+    <dl class="detail-list">
+      <div><dt>Name</dt><dd><%= record.name %></dd></div>
+      <div><dt>Dates</dt><dd><%= formatDate(record.start_date) %> – <%= formatDate(record.end_date) %></dd></div>
+      <div><dt>Lecturers tracked</dt><dd><%= summary.lecturers %> (<%= summary.balanced %> balanced · <%= summary.debt %> in debt · <%= summary.surplus %> in surplus)</dd></div>
+      <div><dt>Total debt</dt><dd><%= signedCredits(summary.totalDebt) %> credits</dd></div>
+      <div><dt>Total surplus</dt><dd><%= signedCredits(summary.totalSurplus) %> credits</dd></div>
+      <% if (record.closed_at) { %><div><dt>Closed</dt><dd><%= formatDateTime(record.closed_at) %></dd></div><% } %>
+    </dl>
+  </section>
+  <aside class="panel action-panel">
+    <div class="panel-heading"><h2>Next actions</h2></div>
+    <% if (user.isManager && record.status !== 'closed') { %>
+      <div class="action-forms">
+        <form class="action-inline" method="post" action="/semesters/<%= record.id %>/close">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <p class="muted">Closing freezes each lecturer’s required, loaded and carried credits. The closing balance becomes the next semester’s opening balance.</p>
+          <button class="button button-primary" type="submit" data-confirm="Close <%= record.code %>? Loading becomes read-only and every lecturer’s balance is frozen and carried forward."><%- include('../../partials/icon', { name: 'lock', size: 18 }) %>Close semester</button>
+        </form>
+      </div>
+    <% } else if (user.isManager) { %>
+      <div class="action-forms">
+        <form class="action-inline" method="post" action="/semesters/<%= record.id %>/reopen">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <p class="muted">Reopening removes the frozen figures so loading can be corrected. Later closed semesters must be reopened first.</p>
+          <button class="button" type="submit" data-confirm="Reopen <%= record.code %>? Balances become live again and may change the semesters after it."><%- include('../../partials/icon', { name: 'lock-open', size: 18 }) %>Reopen semester</button>
+        </form>
+      </div>
+    <% } else { %>
+      <div class="action-empty"><%- include('../../partials/icon', { name: 'calendar-range', size: 26 }) %><p>Management opens and closes semesters.</p></div>
+    <% } %>
+  </aside>
+</div>
+<%- include('../../partials/foot') %>

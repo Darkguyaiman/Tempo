@@ -1,0 +1,11 @@
+<section class="panel">
+  <%- include('../table-controls') %>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Code</th><th>School</th><th class="numeric">Lecturers</th><th class="numeric">Subjects</th><th class="numeric">Admins</th><th>State</th><th class="table-actions">Actions</th></tr></thead>
+    <tbody>
+      <% for (const s of schools) { %><tr class="<%= s.active ? '' : 'is-muted' %>"><td><span class="cell-title"><%= s.code %></span></td><td><%= s.name %></td><td class="numeric"><%= s.lecturer_count %></td><td class="numeric"><%= s.subject_count %></td><td class="numeric"><%= s.admin_count %></td><td><%- include('../status', { status: s.active ? 'active' : 'inactive' }) %></td>
+        <td class="table-actions"><a class="icon-button table-action" href="/settings/schools/<%= s.id %>/edit" aria-label="Edit <%= s.code %>"><%- include('../icon', { name: 'pencil', size: 18 }) %></a><%- include('../delete-link', { type: 'school', id: s.id, label: s.code }) %></td></tr><% } %>
+    </tbody>
+  </table></div>
+  <% if (!schools.length) { %><%- include('../empty', { icon: 'school', heading: 'No schools yet', message: 'Add your schools first. Lecturers, subjects and admins are organised by school.' }) %><% } %>
+</section>

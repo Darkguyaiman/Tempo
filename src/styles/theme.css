@@ -1,0 +1,27 @@
+/* French bakery calendar palette, applied to the inherited Q-Reward geometry. */
+@theme static {
+  --font-sans: "Manrope Variable", sans-serif;
+  /* espresso crema: primary actions, active navigation and figures */
+  --color-primary: #875042;
+  /* soft crema tint: secondary fills, active nav background */
+  --color-secondary: #f6ece5;
+  /* bistro table: body text and headings */
+  --color-navy: #361915;
+  /* matcha milk: secondary accent and positive balances */
+  --color-steel: #a3aa80;
+  /* lavender bath: tertiary accent and scrollbars */
+  --color-sky: #b8b0d3;
+  /* striped tablecloth: muted text */
+  --color-slate: #736d58;
+  /* warm cream workspace */
+  --color-surface: #fbf8f3;
+  /* remaining palette swatches */
+  --color-matcha: #a3aa80;
+  --color-lavender: #b8b0d3;
+  --color-espresso: #875042;
+  --color-pleated: #d6dfd7;
+  --color-bistro: #361915;
+  --color-butter: #e5cc95;
+  --color-rose: #ecbaad;
+  --color-tablecloth: #736d58;
+}

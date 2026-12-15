@@ -1,0 +1,25 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<%- include('../../partials/stats', { stats: [
+  { label: 'Schools', value: counts.schools, icon: 'school' },
+  { label: 'Rooms', value: counts.rooms, icon: 'door-open' },
+  { label: 'Active accounts', value: counts.accounts, icon: 'users', tone: 'success' },
+  { label: 'Required credits', value: credits(counts.required), icon: 'gauge', note: 'Default for new semesters' },
+] }) %>
+<% for (const group of [...new Set(Object.values(sections).map(s => s.group))]) { %>
+  <section class="panel settings-index-section">
+    <div class="panel-heading"><h2><%= group %></h2></div>
+    <div class="settings-list">
+      <% for (const [key, entry] of Object.entries(sections).filter(([, e]) => e.group === group)) { %>
+        <a class="settings-row" href="/settings/<%= key %>"><div><h3><%= entry.label %></h3><p><%= entry.description %></p></div><%- include('../../partials/icon', { name: 'chevron-right', size: 18 }) %></a>
+      <% } %>
+    </div>
+  </section>
+<% } %>
+<% if (user.isManager) { %>
+  <section class="panel settings-index-section">
+    <div class="panel-heading"><h2>History</h2></div>
+    <a class="settings-row" href="/audit"><div><h3>Audit log</h3><p>Every change, who made it and when.</p></div><%- include('../../partials/icon', { name: 'chevron-right', size: 18 }) %></a>
+  </section>
+<% } %>
+<%- include('../../partials/foot') %>

@@ -1,0 +1,29 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { semesterPicker: true }) %>
+<% if (!lecturer) { %>
+  <section class="panel"><%- include('../../partials/empty', { icon: 'user-round', heading: 'Your account is not linked yet', message: 'Ask your school administrator to link your sign-in to your lecturer profile.' }) %></section>
+<% } else if (!current) { %>
+  <section class="panel"><%- include('../../partials/empty', { icon: 'calendar-range', heading: 'Nothing for this semester', message: 'You are not tracked in the selected semester.' }) %></section>
+<% } else { %>
+  <%- include('../../partials/stats', { stats: [
+    { label: 'Your target this semester', value: credits(current.target), icon: 'gauge', note: credits(current.required) + ' required ' + (current.opening ? (current.opening > 0 ? '− ' : '+ ') + credits(Math.abs(current.opening)) + ' carried' : 'with nothing carried'), help: 'Required credits for the semester, reduced by any surplus or increased by any debt you carried in.' },
+    { label: 'Credits loaded', value: credits(current.loaded + current.adjustment), icon: 'sigma', note: classes.length + ' classes' + (current.adjustment ? ' · ' + signedCredits(current.adjustment) + ' adjusted' : '') },
+    { label: current.remaining ? 'Still to load' : 'Target met', value: current.remaining ? credits(current.remaining) : 'Yes', icon: current.remaining ? 'hourglass' : 'circle-check', tone: current.remaining ? '' : 'success' },
+    { label: 'Balance carried forward', value: signedCredits(current.closing), icon: current.closing < 0 ? 'trending-down' : 'trending-up', tone: current.closing < 0 ? 'danger' : 'success', note: current.closing < 0 ? 'Added to next semester’s target' : current.closing > 0 ? 'Taken off next semester’s target' : 'Nothing carried' },
+  ] }) %>
+  <div class="dashboard-grid reward-charts">
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Your classes</h2><p><%= semester.name %></p></div><a class="text-link" href="/my/classes">View all</a></div>
+      <% for (const cls of classes) { %><div class="category-row"><div><span class="cell-title"><%= cls.subject_code %><%= cls.section ? ' · ' + cls.section : '' %></span><span class="cell-subtitle"><%= cls.subject_name %> · <%= MODES[cls.mode] %> · <%= schedule(cls) %><%= cls.room_code ? ' · ' + cls.room_code : '' %></span></div><strong><%= credits(cls.credited) %> cr</strong></div><% } %>
+      <% if (!classes.length) { %><%- include('../../partials/empty', { icon: 'presentation', heading: 'No classes yet', message: 'Your school has not loaded you into any class this semester.' }) %><% } %>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Progress to target</h2><p><%= credits(current.loaded + current.adjustment) %> of <%= credits(current.target) %> credits</p></div></div>
+      <div class="chart-body"><%- include('../../partials/load-meter', { loaded: current.loaded + current.adjustment, target: current.target }) %>
+        <p class="muted progress-caption">Finishing above target banks credits for next semester. Finishing below adds the shortfall to it. Balances keep carrying forward every semester.</p>
+      </div>
+    </section>
+  </div>
+  <section class="panel section-spacer"><div class="panel-heading"><div><h2>Balance history</h2><p>Every semester you have been tracked, newest first</p></div><a class="text-link" href="/my/balance">Details</a></div><%- include('../../partials/ledger-table') %></section>
+<% } %>
+<%- include('../../partials/foot') %>

@@ -1,0 +1,4350 @@
+{
+ "source": "1. LECTURER LOADING_AUGUST 2025 - V2.xlsx, sheet AUGUST 2025",
+ "schools": [
+  {
+   "code": "EXEC",
+   "name": "Executive Committee & Senior Management"
+  },
+  {
+   "code": "STL",
+   "name": "School of Transportation and Logistics"
+  },
+  {
+   "code": "SOB",
+   "name": "School of Business"
+  },
+  {
+   "code": "SIT",
+   "name": "School of Information Technology"
+  },
+  {
+   "code": "SLE",
+   "name": "School of Law Enforcement"
+  },
+  {
+   "code": "ENG",
+   "name": "English Language Department"
+  },
+  {
+   "code": "MPU",
+   "name": "MPU & General Studies"
+  }
+ ],
+ "lecturers": [
+  {
+   "key": "PROFPREMKUMAR",
+   "name": "Prof Premkumar",
+   "school": "EXEC",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "PROFDRBARJOYAIBARDAI",
+   "name": "Prof Dr Barjoyai Bardai",
+   "school": "EXEC",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "PROFDRSHAHEEN",
+   "name": "Prof Dr Shaheen",
+   "school": "EXEC",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "APDRKHAIRIR",
+   "name": "AP Dr Khairir",
+   "school": "EXEC",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRTHANGA",
+   "name": "Dr Thanga",
+   "school": "EXEC",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "APDRANTHONY",
+   "name": "Ap. Dr. Anthony",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRDURAIRAJ",
+   "name": "Dr. Durairaj",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MRFAIZAL",
+   "name": "Mr. Faizal",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRNRAJEN",
+   "name": "Dr. N. Rajen",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSLOGEETHA",
+   "name": "Ms. Logeetha",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSKEERTANA",
+   "name": "Ms. Keertana",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MRBALA",
+   "name": "Mr. Bala",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRCHANDRA",
+   "name": "Dr. Chandra",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MRTHIAGA",
+   "name": "Mr Thiaga",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MRSHAMSUL",
+   "name": "Mr. Shamsul",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSRAMEYA",
+   "name": "Ms. Rameya",
+   "school": "STL",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSSYAM",
+   "name": "Ms. Syam",
+   "school": "STL",
+   "employment_type": "part_time",
+   "notes": null
+  },
+  {
+   "key": "MRVINCENT",
+   "name": "Mr Vincent",
+   "school": "ENG",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRDAVID",
+   "name": "Dr David",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "APDRJERRY",
+   "name": "AP Dr Jerry",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRVIJAYAN",
+   "name": "Dr Vijayan",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MRHILMI",
+   "name": "Mr Hilmi",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRCHOMAR",
+   "name": "Dr Cho Mar",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "APDRKHASHAYAR",
+   "name": "AP Dr Khashayar",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MRCHEW",
+   "name": "Mr Chew",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "APDRANBALAGAN",
+   "name": "AP Dr Anbalagan",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSGOMATHI",
+   "name": "Ms Gomathi",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRTHANIGAIVEL",
+   "name": "Dr Thanigaivel",
+   "school": "SOB",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "ASSOCPROFTSDRASIAH",
+   "name": "Assoc Prof TS Dr Asiah",
+   "school": "SIT",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "TSDRSHANMUGA",
+   "name": "TS Dr Shanmuga",
+   "school": "SIT",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MRHASMIZA",
+   "name": "Mr Hasmiza",
+   "school": "SIT",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSNURULAINI",
+   "name": "Ms Nurulaini",
+   "school": "SIT",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "PROFDRNORADNAN",
+   "name": "Prof Dr Noradnan",
+   "school": "SIT",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRAMRU",
+   "name": "Dr Amru",
+   "school": "SIT",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSNORAINI",
+   "name": "Ms Noraini",
+   "school": "SIT",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSPAVEETHRA",
+   "name": "Ms Paveethra",
+   "school": "SLE",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSSHIVASHANTHINI",
+   "name": "Ms Shiva Shanthini",
+   "school": "SLE",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "DRKANAGARAJ",
+   "name": "Dr Kanagaraj",
+   "school": "SLE",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSPRIYADARSHINI",
+   "name": "Ms Priyadarshini",
+   "school": "SLE",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSSHAHIDA",
+   "name": "Ms Shahida",
+   "school": "SLE",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MRTHARMEN",
+   "name": "Mr Tharmen",
+   "school": "SLE",
+   "employment_type": "part_time",
+   "notes": null
+  },
+  {
+   "key": "MRDINESH",
+   "name": "Mr Dinesh",
+   "school": "SLE",
+   "employment_type": "part_time",
+   "notes": null
+  },
+  {
+   "key": "MSFARAHHANANI",
+   "name": "Ms Farah Hanani",
+   "school": "SLE",
+   "employment_type": "part_time",
+   "notes": null
+  },
+  {
+   "key": "MSSUNDARY",
+   "name": "Ms Sundary",
+   "school": "ENG",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MRSOPHYAN",
+   "name": "Mr Sophyan",
+   "school": "ENG",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSVIMALA",
+   "name": "Ms Vimala",
+   "school": "MPU",
+   "employment_type": "full_time",
+   "notes": null
+  },
+  {
+   "key": "MSZUNIKA",
+   "name": "Ms Zunika",
+   "school": "MPU",
+   "employment_type": "full_time",
+   "notes": null
+  }
+ ],
+ "subjects": [
+  {
+   "code": "DBA2014",
+   "name": "Advanced Research and Methodology",
+   "credit_hours": 4,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "MBA3301",
+   "name": "Managerial Economics",
+   "credit_hours": 1,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "BBA1274",
+   "name": "Principles of Economics",
+   "credit_hours": 4,
+   "schools": [
+    "EXEC",
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA1123",
+   "name": "Business Creativity & Innovation",
+   "credit_hours": 4,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "MBA3305",
+   "name": "Business Research Method",
+   "credit_hours": 3,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "DBA2024",
+   "name": "Qualitative & Quantivavive Data Analytics",
+   "credit_hours": 4,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "DBA1014",
+   "name": "Strategic Planning and Execution",
+   "credit_hours": 4,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "IPS8023",
+   "name": "Advanced Research Methodology",
+   "credit_hours": 3,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "BTL3143",
+   "name": "Research Methodology",
+   "credit_hours": 3,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "BSM3054",
+   "name": "Sustainable Supply Chain",
+   "credit_hours": 4,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "MBA1034",
+   "name": "Corporate Governance Sustainability",
+   "credit_hours": 4,
+   "schools": [
+    "EXEC"
+   ]
+  },
+  {
+   "code": "ISCEA",
+   "name": "CPLM & CSSCP",
+   "credit_hours": 0,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM2054",
+   "name": "Product and Inventory Management",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "MBA1094",
+   "name": "Global Supply Chain",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM3043",
+   "name": "Supply Chain Network and Design",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM2073",
+   "name": "Enterprise Resource Planning",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "MSC2043",
+   "name": "Sustainable Supply Chain",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BTL2054",
+   "name": "Introduction to Intelligent Transport System",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BTL1014",
+   "name": "Introduction to Transportation & Logistics System",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM3044",
+   "name": "Supply Chain Strategy and Cases",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "MTL507",
+   "name": "Intelligent Transportation System",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "MSC2023",
+   "name": "Transportation and Freight Logistics",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "MTL510",
+   "name": "Logistics System",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM2144",
+   "name": "Strategic Sourcing and Procurement",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "MTS1033",
+   "name": "Logistics, Commercial Traffic Safety",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "DLF1053",
+   "name": "Multimodal Transport",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM2023",
+   "name": "Warehouse and Distribution Management",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BTL3024",
+   "name": "Transportation Policy",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM1113/BSM1013",
+   "name": "Introduction to Supply Chain Management / Intro to Supply Chain",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM2014",
+   "name": "Supply Chain Planning",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM1113",
+   "name": "Introduction to Supply Chain Management",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "DLF2063",
+   "name": "Dangerous Cargo",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "DLF1073",
+   "name": "Containerization",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "DLF1063",
+   "name": "Introduction to Transport Industry",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BTL3163/BTL3063",
+   "name": "Air Transportation Management",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BTL3034",
+   "name": "Freight Transportation",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM2034",
+   "name": "Facility Design and Management",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "MTL501",
+   "name": "Transportation System",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BTL3093",
+   "name": "Maritime Transportation and Logistics",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "DLF2043",
+   "name": "Warehouse and Distribution Management",
+   "credit_hours": 3,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM3014",
+   "name": "International Trade and Logistics",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BTL2034",
+   "name": "Transportation Planning",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BSM3074",
+   "name": "Emergency Supply Chain and Risk",
+   "credit_hours": 4,
+   "schools": [
+    "STL"
+   ]
+  },
+  {
+   "code": "BBA2023",
+   "name": "Operation Management C",
+   "credit_hours": 3,
+   "schools": [
+    "STL",
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA3274",
+   "name": "Quantitative Methods for Business",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA2174",
+   "name": "Organizational Behavior",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DRKAMAL(TUESDAY&WEDNESDAY)",
+   "name": "Dr Kamal (Tuesday & Wednesday)",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA2224",
+   "name": "Marketing Management",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DBS2113",
+   "name": "Management of Technology",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "MBA1054",
+   "name": "Leadership Management in Organization",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA1564",
+   "name": "Principles of Management",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA1174",
+   "name": "Organizational Behavior",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DBS1013",
+   "name": "Introduction to Management",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "MBA3309",
+   "name": "Human Resources Management",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DBS2174",
+   "name": "Organizational Behaviour",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA2234",
+   "name": "Management Accounting and Finance",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA1114",
+   "name": "Principles of Accounting",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA2214",
+   "name": "Fundamentals of Finance",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA3254",
+   "name": "Strategic Management",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DBS2093",
+   "name": "Fundamentals of Entrepreneurship",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA1094",
+   "name": "Fundamentals of Entrepreneurship",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA2264",
+   "name": "International Business",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "FIB1113",
+   "name": "Introduction to Business Studies",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "MBA1134",
+   "name": "Business Analytics",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "MBA3313",
+   "name": "Business Analytics",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DBA1024",
+   "name": "Business Digital Transformation",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "UBA1014",
+   "name": "Business Analytics & AI",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "MBA3308",
+   "name": "Corporate Strategy",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "MBA3108",
+   "name": "Corporate Governance Sustainability",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "MBA1044",
+   "name": "Business Accounting and Finance",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "MBA3304",
+   "name": "Business Accounting and Finance",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "MBA3307",
+   "name": "Marketing Management",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "APDRHARWINDAR",
+   "name": "AP Dr Harwindar",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DBS1064",
+   "name": "Micro and Macro Economics",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "FIB1133",
+   "name": "Principles of Economic 1",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "FIB1153",
+   "name": "Introduction to Management",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "FIB1123",
+   "name": "Basic Computing",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DBS1103",
+   "name": "Business in Information System",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "UCW1003",
+   "name": "Computer Workshop",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DRTOURAJ",
+   "name": "Dr Touraj",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA1103",
+   "name": "Business Information System",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA1144",
+   "name": "Management of Technology",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DRCHIN",
+   "name": "Dr Chin",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA2204",
+   "name": "Financial Management",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "DRTARA",
+   "name": "Dr Tara",
+   "credit_hours": 3,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "BBA2584",
+   "name": "HRM",
+   "credit_hours": 4,
+   "schools": [
+    "SOB"
+   ]
+  },
+  {
+   "code": "UUM1014",
+   "name": "Calculus and Algebra",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "MIT525",
+   "name": "IoT",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "MIT521",
+   "name": "AI and Business Analytics",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BIT1084",
+   "name": "Information System",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BIT2114",
+   "name": "Cybersecurity",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BIT1024",
+   "name": "Database Systems",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BIT2034",
+   "name": "Object Oriented Analysis & Design",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BIT3054",
+   "name": "Data Science",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "DIT2123",
+   "name": "Ethics in IT",
+   "credit_hours": 3,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BTE2054",
+   "name": "Computer Architecture and Organization",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BIT3025",
+   "name": "Project Management",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "DIT1153",
+   "name": "Computer Applications",
+   "credit_hours": 3,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "MIT527",
+   "name": "Cybersecurity",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BIT2024",
+   "name": "Data Structure & Algorithms",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BIT2054",
+   "name": "Operating Systems",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BTE1104",
+   "name": "Computer Networking",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "DIT1163",
+   "name": "Probabilities & Statistics",
+   "credit_hours": 3,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BIT1014",
+   "name": "Principles of Programming",
+   "credit_hours": 4,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "DIT2083",
+   "name": "Web Technologies",
+   "credit_hours": 3,
+   "schools": [
+    "SIT"
+   ]
+  },
+  {
+   "code": "BBA2033",
+   "name": "Business Law",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE1253",
+   "name": "Criminal Law",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE1014",
+   "name": "Introduction to Crime & Society",
+   "credit_hours": 4,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE1024",
+   "name": "Introduction to Law Enforcement",
+   "credit_hours": 4,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE1333",
+   "name": "Investigation Techniques",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE2243",
+   "name": "Retail Security, Loss Prevention and Investigation",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE1013",
+   "name": "Introduction to Security Management",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE2033",
+   "name": "Investigation Techniques",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE1353",
+   "name": "Law of Evidence",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE3034",
+   "name": "Introduction to Criminal Procedure and Law of Evidence",
+   "credit_hours": 4,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE1344",
+   "name": "Crime Prevention and Community Policing",
+   "credit_hours": 4,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE2213",
+   "name": "Cyber Crime",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE2013",
+   "name": "Organisational Behavior and Leadership",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE3023",
+   "name": "Introduction to Social Psychology & Criminology",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BBA2044",
+   "name": "Business Ethics and Corporate Responsibility",
+   "credit_hours": 4,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE1313",
+   "name": "Ethics in Law Enforcement",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE2113",
+   "name": "Physical Security Management",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE3013",
+   "name": "Public Influence and Policy Making in Law Enforcement",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE1233",
+   "name": "Criminal Justice",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE1213",
+   "name": "Principle of Physical Security and Management",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE2233",
+   "name": "Management Security (Cybersecurity)",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "BLE1263",
+   "name": "Risk and Crisis Management",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "DLE2023",
+   "name": "Computer Security",
+   "credit_hours": 3,
+   "schools": [
+    "SLE"
+   ]
+  },
+  {
+   "code": "UEI2044/UEI1044/UEW2044",
+   "name": "English for Academic Writing",
+   "credit_hours": 4,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "UTC1014",
+   "name": "Communication Skills",
+   "credit_hours": 4,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "MCUTC1013",
+   "name": "Basic English",
+   "credit_hours": 3,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "FIB1143",
+   "name": "English 1",
+   "credit_hours": 3,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "UEI2023",
+   "name": "Intermediate English",
+   "credit_hours": 3,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "UEI2025",
+   "name": "Intermediate English",
+   "credit_hours": 5,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "UEI1023",
+   "name": "Intermediate English - Diploma",
+   "credit_hours": 3,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "MCUTC1014",
+   "name": "Basic English",
+   "credit_hours": 4,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "MPU3412",
+   "name": "Co-curriculum",
+   "credit_hours": 2,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "UEI2013",
+   "name": "Pre-intermediate English",
+   "credit_hours": 3,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "UEI1013",
+   "name": "Pre- Intermediate English - Diploma",
+   "credit_hours": 3,
+   "schools": [
+    "ENG"
+   ]
+  },
+  {
+   "code": "MPU3193",
+   "name": "Philosophy and Current Issues",
+   "credit_hours": 3,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "MPU3223",
+   "name": "Thinking Skills",
+   "credit_hours": 3,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "MPU3224",
+   "name": "Thinking Skills",
+   "credit_hours": 3,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "MPU2232",
+   "name": "Managing Emotion",
+   "credit_hours": 2,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "MCMPU2412",
+   "name": "Co-curriculum",
+   "credit_hours": 2,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "MPU2332",
+   "name": "Integrity and Anti Coruption",
+   "credit_hours": 2,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "MPU3183",
+   "name": "Appreciation Ethics Civilization",
+   "credit_hours": 2,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "MPU3323",
+   "name": "Integrity and Anti Coruption",
+   "credit_hours": 3,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "MPU2183",
+   "name": "Appreciation Ethics Civilization",
+   "credit_hours": 3,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "FIB1362",
+   "name": "Co-curriculum",
+   "credit_hours": 3,
+   "schools": [
+    "MPU"
+   ]
+  },
+  {
+   "code": "MCMPU3412",
+   "name": "Co-curriculum",
+   "credit_hours": 2,
+   "schools": [
+    "MPU"
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "code": "DBA2014",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DBA- B1",
+   "student_count": 20,
+   "notes": "25/10 , 29/11, 03/1 ( 9AM - 1PM)",
+   "lecturers": [
+    {
+     "key": "PROFPREMKUMAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA3301",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "PMBA +KEDGE + Nigeria",
+   "student_count": 40,
+   "notes": "6/9/2025 & 27/9/2025- Saturday",
+   "lecturers": [
+    {
+     "key": "PROFDRBARJOYAIBARDAI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1274",
+   "section": "",
+   "mode": "weekday_weekend",
+   "programmes": "BBA / BTL/BSM",
+   "student_count": 130,
+   "notes": "60 students from BTL / 50 BSM",
+   "lecturers": [
+    {
+     "key": "PROFDRBARJOYAIBARDAI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1123",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 75,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "PROFDRBARJOYAIBARDAI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA3305",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "PMBA - LUC",
+   "student_count": 35,
+   "notes": "Every Saturday in September - Saturday 10:00 AM to 1:00 PM Dubai Time (2:00PM - 5.00PM) Malaysia Time)",
+   "lecturers": [
+    {
+     "key": "PROFDRSHAHEEN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DBA2024",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DBA- B1",
+   "student_count": 6,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "PROFDRSHAHEEN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DBA1014",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DBA",
+   "student_count": 30,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "PROFDRSHAHEEN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "IPS8023",
+   "section": "",
+   "mode": "weekday",
+   "programmes": null,
+   "student_count": 0,
+   "notes": "Class Start 11 September 2025",
+   "lecturers": [
+    {
+     "key": "PROFDRSHAHEEN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL3143",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BTL",
+   "student_count": 10,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "APDRKHAIRIR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL3143",
+   "section": "BTL/BSM",
+   "mode": "weekday",
+   "programmes": "BTL/BSM",
+   "student_count": 98,
+   "notes": "10 STUDENT FROM BTL / 81 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "APDRKHAIRIR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM3054",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM / BBA",
+   "student_count": 10,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "APDRKHAIRIR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA1034",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "MBA C",
+   "student_count": 10,
+   "notes": "14 weeks - start in August 25- Dec 2025",
+   "lecturers": [
+    {
+     "key": "DRTHANGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "ISCEA",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BTL/BSM/MTL",
+   "student_count": 0,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "APDRANTHONY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2054",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BTL/BSM",
+   "student_count": 56,
+   "notes": "31 STUDENTS FROM BTL / 25 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "APDRANTHONY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA1094",
+   "section": "",
+   "mode": "weekday",
+   "programmes": null,
+   "student_count": 0,
+   "notes": "August ( 18-22 @ 25-29) Kolkata, India",
+   "lecturers": [
+    {
+     "key": "DRDURAIRAJ",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM3043",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM",
+   "student_count": 11,
+   "notes": "10 Weekends student + 1 weekday student",
+   "lecturers": [
+    {
+     "key": "DRDURAIRAJ",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2073",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM/BTL",
+   "student_count": 25,
+   "notes": "10 STUDENTS FROM BTL / 11 STUDENTS BSM",
+   "lecturers": [
+    {
+     "key": "DRDURAIRAJ",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MSC2043",
+   "section": "",
+   "mode": "weekday",
+   "programmes": null,
+   "student_count": 0,
+   "notes": "REQUESTED BY MSB",
+   "lecturers": [
+    {
+     "key": "DRDURAIRAJ",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL2054",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 31,
+   "notes": "add 1 student from BTL",
+   "lecturers": [
+    {
+     "key": "MRFAIZAL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL1014",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 98,
+   "notes": "26 BSM MAY INTAKE / 32 BSM AUG INTAKE/ 1 STUDENTS FROM BTL/39 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "MRFAIZAL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL1014",
+   "section": "BSM / BTL",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 50,
+   "notes": "MAY INTAKE / 9 STUDENT FROM BTL",
+   "lecturers": [
+    {
+     "key": "MRFAIZAL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM3044",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BTL / BSM",
+   "student_count": 20,
+   "notes": "7 STUDENTS FROM BTL / 5 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "MRFAIZAL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MTL507",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "MTSM",
+   "student_count": 2,
+   "notes": "Subject to student intake",
+   "lecturers": [
+    {
+     "key": "MRFAIZAL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MSC2023",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "MBASC",
+   "student_count": 0,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRNRAJEN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MTL510",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "MTL",
+   "student_count": 0,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRNRAJEN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2144",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM",
+   "student_count": 20,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRNRAJEN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MTS1033",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "MTSM",
+   "student_count": 2,
+   "notes": "Subject to student intake",
+   "lecturers": [
+    {
+     "key": "DRNRAJEN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLF1053",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLFF",
+   "student_count": 20,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSLOGEETHA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2023",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM BTL",
+   "student_count": 11,
+   "notes": "1 STUDENT FROM BTL + 10 BSM",
+   "lecturers": [
+    {
+     "key": "MSLOGEETHA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL3024",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BTL",
+   "student_count": 35,
+   "notes": "35 STUDENTS FROM BTL",
+   "lecturers": [
+    {
+     "key": "MSLOGEETHA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2023",
+   "section": "BSM / BTL",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 85,
+   "notes": "35 FROM BSM + 51 students FROM BTL",
+   "lecturers": [
+    {
+     "key": "MSLOGEETHA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM1113/BSM1013",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 122,
+   "notes": "add 25 BTL students + august new students estimate 30 / adding 39 for BSM1113/BSM May intake 26",
+   "lecturers": [
+    {
+     "key": "MSKEERTANA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2014",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM",
+   "student_count": 20,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSKEERTANA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2014",
+   "section": "BSM / BTL",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 61,
+   "notes": "56 STUDENTS FROM BTL / 5 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "MSKEERTANA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM1113",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM",
+   "student_count": 20,
+   "notes": "BSM (MAY INTAKE AND AUG INTAKE)",
+   "lecturers": [
+    {
+     "key": "MSKEERTANA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLF2063",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLFF",
+   "student_count": 30,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRBALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLF1073",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLFF",
+   "student_count": 20,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRBALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLF1063",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLFF",
+   "student_count": 2,
+   "notes": "DLFF REPEAT STUDENTS",
+   "lecturers": [
+    {
+     "key": "MRBALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2073",
+   "section": "BSM / BTL",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 75,
+   "notes": "27 STUDENTS FROM BTL / 40 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "MRBALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL3163/BTL3063",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM /BTL",
+   "student_count": 40,
+   "notes": "add 25 BTL students / 8 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "MRBALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL3034",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 15,
+   "notes": "10 STUDENTS FROM BTL + 5 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "DRCHANDRA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2034",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM /BTL",
+   "student_count": 60,
+   "notes": "add 25 BTL students + 5 BSM students",
+   "lecturers": [
+    {
+     "key": "DRCHANDRA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MTL501",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "MTL",
+   "student_count": 0,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRCHANDRA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL3163/BTL3063",
+   "section": "BTL",
+   "mode": "weekday",
+   "programmes": "BTL",
+   "student_count": 9,
+   "notes": "add 9 BTL students",
+   "lecturers": [
+    {
+     "key": "DRCHANDRA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL3093",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BTL",
+   "student_count": 31,
+   "notes": "31 STUDENTS FROM BTL",
+   "lecturers": [
+    {
+     "key": "MRTHIAGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLF2043",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLFF",
+   "student_count": 20,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRTHIAGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM3014",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BTL/BSM",
+   "student_count": 11,
+   "notes": "10 STUDENTS FROM BTL",
+   "lecturers": [
+    {
+     "key": "MRTHIAGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM3014",
+   "section": "BTL",
+   "mode": "weekday",
+   "programmes": "BTL",
+   "student_count": 5,
+   "notes": "5 STUDENTS FROM BTL",
+   "lecturers": [
+    {
+     "key": "MRTHIAGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM3044",
+   "section": "BSM / BTL",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 65,
+   "notes": "39 STUDENTS FROM BTL / 20 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "MRSHAMSUL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL2034",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BTL",
+   "student_count": 20,
+   "notes": "15 STUDENTS FROM BTL",
+   "lecturers": [
+    {
+     "key": "MRSHAMSUL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM3074",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BSM",
+   "student_count": 15,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRSHAMSUL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BSM2144",
+   "section": "BSM / BTL",
+   "mode": "weekday",
+   "programmes": "BSM / BTL",
+   "student_count": 66,
+   "notes": "add 55 BTL students / 10 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "MRSHAMSUL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2023",
+   "section": "",
+   "mode": "weekday_weekend",
+   "programmes": "BSM",
+   "student_count": 100,
+   "notes": "100 STUDENTS BSM",
+   "lecturers": [
+    {
+     "key": "MSRAMEYA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL3034",
+   "section": "BTL/BSM",
+   "mode": "weekday",
+   "programmes": "BTL/BSM",
+   "student_count": 70,
+   "notes": "25 STUDENTS FROM BTL / 40 STUDENTS BSM",
+   "lecturers": [
+    {
+     "key": "MSSYAM",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTL2034",
+   "section": "1",
+   "mode": "weekday",
+   "programmes": "1",
+   "student_count": 32,
+   "notes": "32 STUDENTS FROM BTL",
+   "lecturers": [
+    {
+     "key": "MRVINCENT",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA3274",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 20,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRDAVID",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2174",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 85,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRDAVID",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DRKAMAL(TUESDAY&WEDNESDAY)",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DR KAMAL (TUESDAY & WEDNESDAY)",
+   "student_count": 0,
+   "notes": "DR KAMAL (TUESDAY & WEDNESDAY)",
+   "lecturers": [
+    {
+     "key": "DRDAVID",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2224",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 15,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRDAVID",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DBS2113",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DBS",
+   "student_count": 8,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRDAVID",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA1054",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "MBA- C",
+   "student_count": 3,
+   "notes": "14 weeks - start in August 25- Dec 2025",
+   "lecturers": [
+    {
+     "key": "APDRJERRY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1564",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BBA / BSM",
+   "student_count": 40,
+   "notes": "PLUS: NEW",
+   "lecturers": [
+    {
+     "key": "APDRJERRY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1174",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA-ODL",
+   "student_count": 8,
+   "notes": "NOVEMBER",
+   "lecturers": [
+    {
+     "key": "APDRJERRY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DBS1013",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLE",
+   "student_count": 40,
+   "notes": "increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "APDRJERRY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1564",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA / BSM",
+   "student_count": 20,
+   "notes": "NEW",
+   "lecturers": [
+    {
+     "key": "APDRJERRY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA3309",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "PMBA",
+   "student_count": 50,
+   "notes": "6/9/2025 & 27/9/2025- Saturday",
+   "lecturers": [
+    {
+     "key": "DRVIJAYAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2023",
+   "section": "BBA",
+   "mode": "weekday_weekend",
+   "programmes": "BBA",
+   "student_count": 100,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRVIJAYAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2023",
+   "section": "BTL / BLE / BIT/",
+   "mode": "weekday_weekend",
+   "programmes": "BTL / BLE / BIT/",
+   "student_count": 100,
+   "notes": "81 STUDENTS FROM BTL",
+   "lecturers": [
+    {
+     "key": "DRVIJAYAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DBS2174",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLFF",
+   "student_count": 20,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRVIJAYAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2234",
+   "section": "Group A",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 100,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRHILMI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2234",
+   "section": "Group B",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 100,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRHILMI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1114",
+   "section": "Group B",
+   "mode": "weekday",
+   "programmes": "BTL / BSM",
+   "student_count": 40,
+   "notes": "15 STUDENTS FROM BTL 20 BSM",
+   "lecturers": [
+    {
+     "key": "MRHILMI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1114",
+   "section": "Group A",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 50,
+   "notes": "PLUS: NEW",
+   "lecturers": [
+    {
+     "key": "MRHILMI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2214",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA-ODL",
+   "student_count": 8,
+   "notes": "NOVEMBER",
+   "lecturers": [
+    {
+     "key": "MRHILMI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA3254",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 40,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRCHOMAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DBS2093",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 75,
+   "notes": "increase in total number students (add students)",
+   "lecturers": [
+    {
+     "key": "DRCHOMAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1094",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 10,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRCHOMAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2264",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 8,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRCHOMAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "FIB1113",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "FIB",
+   "student_count": 0,
+   "notes": "NEW",
+   "lecturers": [
+    {
+     "key": "DRCHOMAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA1134",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "MBA- C",
+   "student_count": 10,
+   "notes": "14 weeks - start in Sept 25- Dec 2025",
+   "lecturers": [
+    {
+     "key": "APDRKHASHAYAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA3313",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "PMBA - LUC",
+   "student_count": 30,
+   "notes": "Every Saturday in November - Saturday 10:00 AM to 1:00 PM Dubai Time (2:00PM - 5.00PM) Malaysia Time)",
+   "lecturers": [
+    {
+     "key": "APDRKHASHAYAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DBA1024",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DBA",
+   "student_count": 30,
+   "notes": "16 weeks - start in Oct 25- Jan 2026",
+   "lecturers": [
+    {
+     "key": "APDRKHASHAYAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA3313",
+   "section": "KEDGE",
+   "mode": "weekday",
+   "programmes": "KEDGE",
+   "student_count": 40,
+   "notes": "27/9-28/9( 16 Hours)",
+   "lecturers": [
+    {
+     "key": "APDRKHASHAYAR",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UBA1014",
+   "section": "Group A",
+   "mode": "weekday",
+   "programmes": "BBA / BTL",
+   "student_count": 80,
+   "notes": "PAIR TEACHING WITH DR THANI / 40 STUDENTS FROM BTL",
+   "lecturers": [
+    {
+     "key": "APDRKHASHAYAR",
+     "role": "lead"
+    },
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "co_teacher"
+    }
+   ]
+  },
+  {
+   "code": "UBA1014",
+   "section": "Group B",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 80,
+   "notes": "PAIR TEACHING WITH DR THANI",
+   "lecturers": [
+    {
+     "key": "APDRKHASHAYAR",
+     "role": "lead"
+    },
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "co_teacher"
+    }
+   ]
+  },
+  {
+   "code": "MBA3308",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "PMBA - LUC + MBA C",
+   "student_count": 70,
+   "notes": "Every Saturday in August - Saturday 10:00 AM to 1:00 PM Dubai Time (2:00PM - 5.00PM) Malaysia Time)",
+   "lecturers": [
+    {
+     "key": "MRCHEW",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1094",
+   "section": "Group A",
+   "mode": "weekday",
+   "programmes": "BBA/BSM",
+   "student_count": 75,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRCHEW",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1094",
+   "section": "Group B",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 80,
+   "notes": "NEW",
+   "lecturers": [
+    {
+     "key": "MRCHEW",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA3108",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "PMBA- LUC",
+   "student_count": 40,
+   "notes": "Every Saturday in October - Saturday 10:00 AM to 1:00 PM Dubai Time (2:00PM - 5.00PM) Malaysia Time)",
+   "lecturers": [
+    {
+     "key": "APDRANBALAGAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA1044",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "MBA",
+   "student_count": 140,
+   "notes": "8/9-12/9 - Kolkata, India",
+   "lecturers": [
+    {
+     "key": "APDRANBALAGAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA3304",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "PMBA",
+   "student_count": 40,
+   "notes": "15/11/2025 & 6/12/2025 - Saturday",
+   "lecturers": [
+    {
+     "key": "APDRANBALAGAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MBA3307",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "PMBA",
+   "student_count": 20,
+   "notes": "7/9/2025 & 28/9/2025- Sunday",
+   "lecturers": [
+    {
+     "key": "MSGOMATHI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2224",
+   "section": "BBA / BTL/BSM",
+   "mode": "weekday",
+   "programmes": "BBA / BTL/BSM",
+   "student_count": 70,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSGOMATHI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2224",
+   "section": "BTL/BSM",
+   "mode": "weekday",
+   "programmes": "BTL/BSM",
+   "student_count": 30,
+   "notes": "16 STUDENTS FROM BTL /10 BSM",
+   "lecturers": [
+    {
+     "key": "MSGOMATHI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "APDRHARWINDAR",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "AP DR HARWINDAR",
+   "student_count": 0,
+   "notes": "AP DR HARWINDAR",
+   "lecturers": [
+    {
+     "key": "MSGOMATHI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DBS1064",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DBS",
+   "student_count": 10,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSGOMATHI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "FIB1133",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "FIB",
+   "student_count": 16,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSGOMATHI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1274",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA / BSM",
+   "student_count": 30,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSGOMATHI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "FIB1153",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "FIB",
+   "student_count": 0,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "FIB1123",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "FIB",
+   "student_count": 0,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DBS1103",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DBS",
+   "student_count": 4,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UCW1003",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DBS/DLEA",
+   "student_count": 70,
+   "notes": "increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DRTOURAJ",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DR TOURAJ",
+   "student_count": 0,
+   "notes": "DR TOURAJ",
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1103",
+   "section": "Group A",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 70,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1103",
+   "section": "Group B",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 70,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1144",
+   "section": "Group A",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 80,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1144",
+   "section": "Group B",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 80,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DRCHIN",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DR CHIN",
+   "student_count": 0,
+   "notes": "DR CHIN",
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2204",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 70,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1114",
+   "section": "Group A · BBA / BTL / BSM",
+   "mode": "weekday",
+   "programmes": "BBA / BTL / BSM",
+   "student_count": 80,
+   "notes": "21 STUDENTS FROM BTL + 65 BSM STUDENTS",
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA1114",
+   "section": "Group B · BBA",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 80,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DRTARA",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DR TARA",
+   "student_count": 0,
+   "notes": "DR TARA",
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2264",
+   "section": "BBA-ODL",
+   "mode": "weekday",
+   "programmes": "BBA-ODL",
+   "student_count": 8,
+   "notes": "SEPTEMBER",
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2264",
+   "section": "BBA",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 90,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2584",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA / BSM",
+   "student_count": 60,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRTHANIGAIVEL",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UUM1014",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 25,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "ASSOCPROFTSDRASIAH",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UUM1014",
+   "section": "",
+   "mode": "odl",
+   "programmes": "BIT",
+   "student_count": 2,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "ASSOCPROFTSDRASIAH",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MIT525",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "MIT",
+   "student_count": 5,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "ASSOCPROFTSDRASIAH",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MIT521",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "MIT",
+   "student_count": 5,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "TSDRSHANMUGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT1084",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 35,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "TSDRSHANMUGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT1084",
+   "section": "",
+   "mode": "odl",
+   "programmes": "BIT",
+   "student_count": 2,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "TSDRSHANMUGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT2114",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 65,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "TSDRSHANMUGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT1024",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 35,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "TSDRSHANMUGA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT2034",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 55,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRHASMIZA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT2034",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 15,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRHASMIZA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT3054",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 15,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRHASMIZA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT1024",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 15,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRHASMIZA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DIT2123",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DIT",
+   "student_count": 3,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRHASMIZA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTE2054",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 35,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNURULAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT1084",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 15,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNURULAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT3025",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 15,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNURULAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT3025",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 35,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNURULAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT3025",
+   "section": "",
+   "mode": "odl",
+   "programmes": "BIT",
+   "student_count": 3,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNURULAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DIT1153",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DIT",
+   "student_count": 10,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNURULAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MIT527",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "MIT",
+   "student_count": 5,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "PROFDRNORADNAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT2114",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 25,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "PROFDRNORADNAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT2024",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 25,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "PROFDRNORADNAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT2054",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 25,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRAMRU",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT2054",
+   "section": "",
+   "mode": "odl",
+   "programmes": "BIT",
+   "student_count": 1,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRAMRU",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT2054",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 15,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRAMRU",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTE1104",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 80,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRAMRU",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DIT1163",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DIT",
+   "student_count": 10,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "DRAMRU",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT1014",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 25,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNORAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BIT2024",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 40,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNORAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTE2054",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT",
+   "student_count": 160,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNORAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTE2054",
+   "section": "",
+   "mode": "odl",
+   "programmes": "BIT",
+   "student_count": 3,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNORAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BTE1104",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 35,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNORAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DIT2083",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DIT",
+   "student_count": 10,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSNORAINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2033",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BBA",
+   "student_count": 110,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSPAVEETHRA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE1253",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 94,
+   "notes": "increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "MSPAVEETHRA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE1014",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 50,
+   "notes": "Increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "MSPAVEETHRA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE1024",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 30,
+   "notes": "increase in total number students (add students)",
+   "lecturers": [
+    {
+     "key": "MSPAVEETHRA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE1333",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 85,
+   "notes": "increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "MSSHIVASHANTHINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE2243",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 43,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSSHIVASHANTHINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE1013",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 40,
+   "notes": "increase in total number students (add students)",
+   "lecturers": [
+    {
+     "key": "MSSHIVASHANTHINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE2033",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 40,
+   "notes": "increase in total number students (add students)",
+   "lecturers": [
+    {
+     "key": "MSSHIVASHANTHINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE1353",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 94,
+   "notes": "increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "DRKANAGARAJ",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE3034",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 55,
+   "notes": "increase in total number students (add students)",
+   "lecturers": [
+    {
+     "key": "DRKANAGARAJ",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE1344",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 94,
+   "notes": "increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "MSPRIYADARSHINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE2213",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 43,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSPRIYADARSHINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE2013",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 40,
+   "notes": "increase in total number students (add students)",
+   "lecturers": [
+    {
+     "key": "MSPRIYADARSHINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE3023",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 55,
+   "notes": "increase in total number students (add students)",
+   "lecturers": [
+    {
+     "key": "MSPRIYADARSHINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BBA2044",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BBA",
+   "student_count": 65,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSPRIYADARSHINI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE1313",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 94,
+   "notes": "increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "MSSHAHIDA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE2113",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 35,
+   "notes": "increase in total number students (add students)",
+   "lecturers": [
+    {
+     "key": "MSSHAHIDA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE3013",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 55,
+   "notes": "increase in total number students (add students)",
+   "lecturers": [
+    {
+     "key": "MSSHAHIDA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE1233",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 94,
+   "notes": "increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "MSSHAHIDA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE1213",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 34,
+   "notes": "new inclusion from PT-lecturer requisition tab",
+   "lecturers": [
+    {
+     "key": "MRTHARMEN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE2233",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 43,
+   "notes": "new inclusion from PT-lecturer requisition tab",
+   "lecturers": [
+    {
+     "key": "MRDINESH",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "BLE1263",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BLE",
+   "student_count": 43,
+   "notes": "new inclusion from PT-lecturer requisition tab",
+   "lecturers": [
+    {
+     "key": "MRDINESH",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "DLE2023",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 45,
+   "notes": "new inclusion from PT-lecturer requisition tab",
+   "lecturers": [
+    {
+     "key": "MSFARAHHANANI",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UEI2044/UEI1044/UEW2044",
+   "section": "Group A",
+   "mode": "weekend",
+   "programmes": "BBA/BTL/BIT/BSM",
+   "student_count": 108,
+   "notes": "SEPTEMBER / 50 STUDENTS FROM BTL/ 32 STUDENTS FROM BSM",
+   "lecturers": [
+    {
+     "key": "MSSUNDARY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UTC1014",
+   "section": "Group A",
+   "mode": "weekend",
+   "programmes": "BBA / BTL/BSM",
+   "student_count": 142,
+   "notes": "27 STUDENTS FROM BTL / 42 STUDENNT BSM",
+   "lecturers": [
+    {
+     "key": "MSSUNDARY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UEI2044/UEI1044/UEW2044",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 104,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSSUNDARY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UTC1014",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BTL",
+   "student_count": 7,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSSUNDARY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MCUTC1013",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "Degree",
+   "student_count": 0,
+   "notes": "Micro Credential - October",
+   "lecturers": [
+    {
+     "key": "MSSUNDARY",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "FIB1143",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "FIB",
+   "student_count": 5,
+   "notes": "NEW",
+   "lecturers": [
+    {
+     "key": "MRVINCENT",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UEI2023",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BBA",
+   "student_count": 5,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRVINCENT",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UEI2025",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BBA",
+   "student_count": 7,
+   "notes": "NEW",
+   "lecturers": [
+    {
+     "key": "MRVINCENT",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UEI1023",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DIT",
+   "student_count": 3,
+   "notes": "NEW",
+   "lecturers": [
+    {
+     "key": "MRVINCENT",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UEI2044/UEI1044/UEW2044",
+   "section": "Group B",
+   "mode": "weekend",
+   "programmes": "BBA/BTL/BIT",
+   "student_count": 108,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRVINCENT",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MCUTC1014",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DIP",
+   "student_count": 0,
+   "notes": "Micro Credential - October",
+   "lecturers": [
+    {
+     "key": "MRVINCENT",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MPU3412",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT/BSM",
+   "student_count": 80,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRSOPHYAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UEI2013",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BBA",
+   "student_count": 5,
+   "notes": "NEW",
+   "lecturers": [
+    {
+     "key": "MRSOPHYAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UEI2023",
+   "section": "BBA-ODL",
+   "mode": "weekend",
+   "programmes": "BBA-ODL",
+   "student_count": 5,
+   "notes": "NEW",
+   "lecturers": [
+    {
+     "key": "MRSOPHYAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UEI1013",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 30,
+   "notes": "increase in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "MRSOPHYAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "UTC1014",
+   "section": "Group B",
+   "mode": "weekend",
+   "programmes": "BBA",
+   "student_count": 100,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MRSOPHYAN",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MPU3193",
+   "section": "",
+   "mode": "weekday_weekend",
+   "programmes": "BIT/BSM/BBA/BLEA",
+   "student_count": 145,
+   "notes": "NEW",
+   "lecturers": [
+    {
+     "key": "MSVIMALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MPU3223",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT/BTL/BSM",
+   "student_count": 154,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSVIMALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MPU3224",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "BIT",
+   "student_count": 10,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSVIMALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MPU2232",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DIT",
+   "student_count": 3,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSVIMALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MCMPU2412",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DIP",
+   "student_count": 0,
+   "notes": "Micro Credential - October",
+   "lecturers": [
+    {
+     "key": "MSVIMALA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MPU2332",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLFF",
+   "student_count": 11,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSZUNIKA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MPU3183",
+   "section": "",
+   "mode": "weekday_weekend",
+   "programmes": "BIT/BTL/BBA/BSM",
+   "student_count": 111,
+   "notes": "NEW + 31 STUDENTS BSM",
+   "lecturers": [
+    {
+     "key": "MSZUNIKA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MPU3323",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "BIT/BTL/BSM",
+   "student_count": 112,
+   "notes": "BSM 80 STUDENTS",
+   "lecturers": [
+    {
+     "key": "MSZUNIKA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MPU2183",
+   "section": "",
+   "mode": "weekday",
+   "programmes": "DLEA",
+   "student_count": 50,
+   "notes": "Increased in total number students (add students from new intake)",
+   "lecturers": [
+    {
+     "key": "MSZUNIKA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "FIB1362",
+   "section": "",
+   "mode": "weekday",
+   "programmes": null,
+   "student_count": 0,
+   "notes": null,
+   "lecturers": [
+    {
+     "key": "MSZUNIKA",
+     "role": "lead"
+    }
+   ]
+  },
+  {
+   "code": "MCMPU3412",
+   "section": "",
+   "mode": "weekend",
+   "programmes": "Degree",
+   "student_count": 0,
+   "notes": "Micro Credential - October",
+   "lecturers": [
+    {
+     "key": "MSZUNIKA",
+     "role": "lead"
+    }
+   ]
+  }
+ ]
+}

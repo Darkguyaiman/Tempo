@@ -1,0 +1,12 @@
+<%- include('../../partials/head') %>
+<section class="error-page">
+  <span class="empty-icon"><%- include('../../partials/icon', { name: 'circle-alert', size: 32 }) %></span>
+  <p class="error-code"><%= status %></p>
+  <h1><%= title %></h1>
+  <p><%= message %></p>
+  <div class="form-actions">
+    <button type="button" class="button" data-back>Go back</button>
+    <a class="button button-primary" href="<%= user ? '/' : '/login' %>"><%= user ? 'Return to overview' : 'Return to sign in' %></a>
+  </div>
+</section>
+<%- include('../../partials/foot') %>

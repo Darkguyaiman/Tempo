@@ -1,0 +1,11 @@
+<%
+  const state = String(status).trim().toLowerCase().replaceAll('_', ' ');
+  const classes = {
+    active: 'badge-success', open: 'badge-success', balanced: 'badge-success', enabled: 'badge-success',
+    surplus: 'badge-purple', planning: 'badge-blue', lead: 'badge-blue', 'co teacher': 'badge-muted',
+    debt: 'badge-danger', cancelled: 'badge-danger', inactive: 'badge-muted', closed: 'badge-muted', 'not scheduled': 'badge-yellow', unloaded: 'badge-yellow',
+  };
+  const labels = { debt: 'Credit debt', surplus: 'Credit surplus', 'co teacher': 'Co-teacher' };
+  const label = locals.label || labels[state] || state.replace(/^./, c => c.toUpperCase());
+%>
+<span class="badge <%= classes[state] || 'badge-muted' %>"><%= label %></span>

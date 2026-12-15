@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img" aria-labelledby="t">
+  <title id="t">A weekly timetable with colour-coded classes beside a credit balance gauge</title>
+  <ellipse cx="282" cy="388" rx="236" ry="18" fill="#ece3d6"/>
+  <rect x="40" y="40" width="340" height="320" rx="22" fill="#ffffff" stroke="#e9e1d6" stroke-width="2"/>
+  <rect x="40" y="40" width="340" height="58" rx="22" fill="#f6ece5"/>
+  <rect x="40" y="76" width="340" height="22" fill="#f6ece5"/>
+  <g font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="700" fill="#736d58">
+    <text x="98" y="75">MON</text><text x="158" y="75">TUE</text><text x="218" y="75">WED</text><text x="278" y="75">THU</text><text x="336" y="75">FRI</text>
+  </g>
+  <g stroke="#efe8de" stroke-width="2">
+    <line x1="84" y1="98" x2="84" y2="344"/><line x1="144" y1="98" x2="144" y2="344"/><line x1="204" y1="98" x2="204" y2="344"/><line x1="264" y1="98" x2="264" y2="344"/><line x1="324" y1="98" x2="324" y2="344"/>
+    <line x1="60" y1="150" x2="364" y2="150"/><line x1="60" y1="202" x2="364" y2="202"/><line x1="60" y1="254" x2="364" y2="254"/><line x1="60" y1="306" x2="364" y2="306"/>
+  </g>
+  <rect x="90" y="108" width="48" height="84" rx="9" fill="#a3aa80"/>
+  <rect x="150" y="158" width="48" height="60" rx="9" fill="#b8b0d3"/>
+  <rect x="210" y="108" width="48" height="56" rx="9" fill="#ecbaad"/>
+  <rect x="210" y="212" width="48" height="84" rx="9" fill="#875042"/>
+  <rect x="270" y="134" width="48" height="74" rx="9" fill="#e5cc95"/>
+  <rect x="330" y="236" width="30" height="62" rx="9" fill="#d6dfd7"/>
+  <rect x="90" y="262" width="48" height="52" rx="9" fill="#736d58"/>
+  <rect x="150" y="262" width="48" height="36" rx="9" fill="#a3aa80" opacity=".7"/>
+  <g fill="#ffffff" opacity=".9"><rect x="98" y="120" width="30" height="6" rx="3"/><rect x="98" y="132" width="20" height="6" rx="3"/><rect x="218" y="224" width="30" height="6" rx="3"/><rect x="218" y="236" width="22" height="6" rx="3"/><rect x="98" y="274" width="28" height="6" rx="3"/></g>
+  <g transform="translate(410 150)">
+    <circle cx="70" cy="80" r="86" fill="#ffffff" stroke="#e9e1d6" stroke-width="2"/>
+    <circle cx="70" cy="80" r="60" fill="none" stroke="#f6ece5" stroke-width="16"/>
+    <circle cx="70" cy="80" r="60" fill="none" stroke="#875042" stroke-width="16" stroke-linecap="round" stroke-dasharray="301 377" transform="rotate(-90 70 80)"/>
+    <text x="70" y="86" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="800" fill="#361915">16</text>
+    <text x="70" y="108" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="12" font-weight="700" fill="#736d58">of 20 credits</text>
+  </g>
+  <g transform="translate(424 46)">
+    <rect width="132" height="62" rx="14" fill="#fbe9e3" stroke="#efcabd" stroke-width="2"/>
+    <text x="16" y="27" font-family="Manrope, Arial, sans-serif" font-size="12" font-weight="700" fill="#8f3a2b">Carried forward</text>
+    <text x="16" y="49" font-family="Manrope, Arial, sans-serif" font-size="18" font-weight="800" fill="#8f3a2b">−4 credits</text>
+  </g>
+</svg>

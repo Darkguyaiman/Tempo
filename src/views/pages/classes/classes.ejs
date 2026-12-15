@@ -1,0 +1,54 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { semesterPicker: true, action: semester && semester.status !== 'closed' ? { href: '/classes/new?semester=' + semester.id, label: 'New class' } : null }) %>
+<% if (!semester) { %>
+  <section class="panel"><%- include('../../partials/empty', { icon: 'calendar-range', heading: 'No semesters yet', message: 'Classes belong to a semester. Ask Management to create one.' }) %></section>
+<% } else { %>
+  <% const open = classes.filter(c => c.status === 'open'); %>
+  <%- include('../../partials/stats', { stats: [
+    { label: 'Open classes', value: open.length, icon: 'presentation' },
+    { label: 'Need a lecturer', value: open.filter(c => !c.lecturer_count).length, icon: 'user-plus', tone: open.some(c => !c.lecturer_count) ? 'danger' : '' },
+    { label: 'Not scheduled', value: open.filter(c => !c.day_of_week).length, icon: 'calendar-clock' },
+    { label: 'Students', value: open.reduce((t, c) => t + c.student_count, 0).toLocaleString('en-MY'), icon: 'users' },
+  ] }) %>
+  <section class="panel unified-records">
+    <div class="panel-heading">
+      <div><h2><%= semester.name %></h2><p><%= classes.length %> classes<%= schoolId ? ' offered to the selected school' : '' %></p></div>
+      <form class="inline-filters" method="get" action="/classes" data-auto-submit-form>
+        <input type="hidden" name="semester" value="<%= semester.id %>">
+        <label><span class="sr-only">School</span><select name="school" data-auto-submit aria-label="School"><option value="">All schools</option><% for (const s of schools) { %><option value="<%= s.id %>" <%= schoolId === s.id ? 'selected' : '' %>><%= s.name %></option><% } %></select></label>
+      </form>
+    </div>
+    <% if (classes.length) { %>
+      <%- include('../../partials/table-controls') %>
+      <div class="table-wrap">
+        <table data-paginate>
+          <thead><tr><th>Class</th><th>Offered to</th><th data-filter="select">Mode</th><th class="numeric">Credits</th><th class="numeric">Students</th><th>Schedule</th><th>Room</th><th>Lecturers</th><th>Status</th><th class="table-actions">Actions</th></tr></thead>
+          <tbody>
+            <% for (const cls of classes) { %>
+              <tr class="<%= cls.status === 'cancelled' ? 'is-muted' : '' %>">
+                <td><a class="table-link" href="/classes/<%= cls.id %>"><%= cls.subject_code %><%= cls.section ? ' · ' + cls.section : '' %></a><span class="cell-subtitle"><%= cls.subject_name %><%= cls.programmes ? ' · ' + cls.programmes : '' %></span></td>
+                <td><%= cls.school_codes || '—' %></td>
+                <td><%= MODES[cls.mode] %></td>
+                <td class="numeric"><%= credits(cls.credit_hours) %></td>
+                <td class="numeric"><%= cls.student_count %><% if (cls.room_capacity && !cls.room_online && cls.student_count > cls.room_capacity) { %><span class="cell-subtitle warn-text">Over capacity (<%= cls.room_capacity %>)</span><% } %></td>
+                <td><%= schedule(cls) %></td>
+                <td><%= cls.room_code || '—' %></td>
+                <td><% if (cls.lecturer_names) { %><%= cls.lecturer_names %><% } else { %><%- include('../../partials/status', { status: 'unloaded', label: 'Needs lecturer' }) %><% } %></td>
+                <td><%- include('../../partials/status', { status: cls.status }) %></td>
+                <td class="table-actions">
+                  <a class="icon-button table-action" href="/classes/<%= cls.id %>" aria-label="Open class"><%- include('../../partials/icon', { name: 'eye', size: 18 }) %></a>
+                  <% if (cls.editable && semester.status !== 'closed') { %><a class="icon-button table-action" href="/classes/<%= cls.id %>/edit" aria-label="Edit class"><%- include('../../partials/icon', { name: 'pencil', size: 18 }) %></a><% } %>
+                  <%- include('../../partials/delete-link', { type: 'class', id: cls.id, label: cls.subject_code }) %>
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+      <%- include('../../partials/table-pagination') %>
+    <% } else { %>
+      <%- include('../../partials/empty', { icon: 'presentation', heading: 'No classes yet', message: 'Create a class for each section of a subject you will teach this semester.', href: semester.status !== 'closed' ? '/classes/new?semester=' + semester.id : null, label: 'New class' }) %>
+    <% } %>
+  </section>
+<% } %>
+<%- include('../../partials/foot') %>

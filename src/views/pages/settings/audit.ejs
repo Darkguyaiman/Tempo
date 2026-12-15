@@ -1,0 +1,17 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<section class="panel">
+  <%- include('../../partials/table-controls') %>
+  <div class="table-wrap"><table data-paginate>
+    <thead><tr><th>When</th><th data-filter="select">Action</th><th data-filter="select">Record type</th><th>Record</th><th>By</th><th data-filter="none">Details</th></tr></thead>
+    <tbody>
+      <% for (const e of events) { const details = typeof e.details === 'string' ? JSON.parse(e.details || '{}') : (e.details || {}); %>
+        <tr><td><%= formatDateTime(e.created_at) %></td><td><%= e.action.replaceAll('_', ' ').replace(/^./, c => c.toUpperCase()) %></td><td class="capitalize"><%= e.entity_type %></td><td><%= e.entity_id ? '#' + e.entity_id : '—' %></td><td><%= e.actor_name || 'System' %><span class="cell-subtitle"><%= e.actor_role ? roleLabels[e.actor_role] : '' %></span></td>
+          <td class="audit-details"><% const entries = Object.entries(details).slice(0, 6); %><% if (entries.length) { %><dl><% for (const [k, v] of entries) { %><div><dt><%= k.replaceAll('_', ' ') %></dt><dd><%= typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v) %></dd></div><% } %></dl><% } else { %>—<% } %></td></tr>
+      <% } %>
+    </tbody>
+  </table></div>
+  <%- include('../../partials/table-pagination') %>
+  <% if (!events.length) { %><%- include('../../partials/empty', { icon: 'history', heading: 'No activity yet', message: 'Changes appear here as people use the system.' }) %><% } %>
+</section>
+<%- include('../../partials/foot') %>

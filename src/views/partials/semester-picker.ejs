@@ -1,0 +1,14 @@
+<% if (semesters.length) { %>
+<form class="semester-picker" method="get" action="<%= path %>" data-auto-submit-form>
+  <% for (const [key, value] of Object.entries(query)) { if (key === 'semester' || Array.isArray(value)) continue; %><input type="hidden" name="<%= key %>" value="<%= value %>"><% } %>
+  <label>
+    <span class="sr-only">Semester</span>
+    <select name="semester" data-auto-submit aria-label="Semester">
+      <% for (const option of semesters) { %>
+        <option value="<%= option.id %>" <%= semester && option.id === semester.id ? 'selected' : '' %>><%= option.code %> · <%= SEMESTER_STATUS[option.status] %></option>
+      <% } %>
+    </select>
+  </label>
+  <noscript><button class="button" type="submit">Show</button></noscript>
+</form>
+<% } %>

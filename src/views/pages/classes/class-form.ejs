@@ -1,0 +1,32 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<% const r = record || {}; %>
+<form method="post" action="<%= record ? '/classes/' + record.id : '/classes' %>" class="panel reward-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <section class="form-section">
+    <div class="form-section-heading"><h2>Subject and section</h2><p>One class is one taught section. Use the section name to tell groups apart, for example Group A.</p></div>
+    <div class="form-grid">
+      <%- include('../../partials/field', { name: 'semester_id', label: 'Semester', value: r.semester_id || semester.id, options: semesters.map(s => ({ value: s.id, label: s.code + ' · ' + s.name })) }) %>
+      <%- include('../../partials/field', { name: 'subject_id', label: 'Subject', value: r.subject_id || presetSubject, options: subjects.map(s => ({ value: s.id, label: s.code + ' · ' + s.name + ' (' + credits(s.credit_hours) + ' cr)' })), hint: subjects.length ? 'Only subjects offered by your schools are listed.' : 'No subjects yet. Add one under Subjects first.' }) %>
+      <%- include('../../partials/field', { name: 'section', label: 'Section / group', value: r.section, required: false, maxlength: 60, hint: 'Optional, e.g. Group A.' }) %>
+      <%- include('../../partials/field', { name: 'mode', label: 'Mode', value: r.mode || 'weekday', options: Object.entries(MODES).map(([value, label]) => ({ value, label })) }) %>
+      <%- include('../../partials/field', { name: 'programmes', label: 'Programmes', value: r.programmes, required: false, maxlength: 160, hint: 'e.g. BBA / BTL / BSM' }) %>
+      <%- include('../../partials/field', { name: 'student_count', label: 'Number of students', type: 'number', step: '1', max: 5000, value: r.student_count ?? 0 }) %>
+    </div>
+  </section>
+  <section class="form-section">
+    <div class="form-section-heading"><h2>Schedule</h2><p>Optional. Leave all three empty if the class is not timetabled yet. Physical rooms cannot be double-booked.</p></div>
+    <div class="form-grid">
+      <%- include('../../partials/field', { name: 'day_of_week', label: 'Day', value: r.day_of_week, required: false, options: Object.entries(DAYS).map(([value, label]) => ({ value, label })) }) %>
+      <%- include('../../partials/field', { name: 'start_time', label: 'Start time', type: 'time', value: r.start_time ? String(r.start_time).slice(0, 5) : '', required: false }) %>
+      <%- include('../../partials/field', { name: 'end_time', label: 'End time', type: 'time', value: r.end_time ? String(r.end_time).slice(0, 5) : '', required: false }) %>
+      <%- include('../../partials/field', { name: 'room_id', label: 'Room', value: r.room_id, required: false, options: rooms.map(room => ({ value: room.id, label: room.code + ' · ' + room.room_type + ' · ' + room.capacity + ' seats' })) }) %>
+      <%- include('../../partials/field', { name: 'notes', label: 'Notes', type: 'textarea', value: r.notes, required: false, maxlength: 500, width: true }) %>
+    </div>
+  </section>
+  <div class="form-actions">
+    <a class="button" href="<%= record ? '/classes/' + record.id : '/classes' %>">Cancel</a>
+    <button class="button button-primary" type="submit"><%- include('../../partials/icon', { name: 'check', size: 18 }) %><%= record ? 'Save class' : 'Create class' %></button>
+  </div>
+</form>
+<%- include('../../partials/foot') %>

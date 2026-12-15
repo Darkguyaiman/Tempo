@@ -1,0 +1,51 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { semesterPicker: true, secondaryAction: semester ? { href: '/loading/export.xlsx?semester=' + semester.id, label: 'Download workbook', icon: 'download' } : null }) %>
+<% if (!semester) { %>
+  <section class="panel"><%- include('../../partials/empty', { icon: 'calendar-range', heading: 'No semesters yet', message: 'Create a semester before checking loading.' }) %></section>
+<% } else { %>
+  <%- include('../../partials/stats', { stats: [
+    { label: 'Required per lecturer', value: credits(semester.required_credits), icon: 'gauge', note: 'Part-time: ' + credits(semester.part_time_required_credits) + (settings.balance_tolerance ? ' · ±' + credits(settings.balance_tolerance) + ' counts as balanced' : '') },
+    { label: 'Balanced', value: summary.balanced, icon: 'circle-check', tone: 'success', href: '?status=balanced' },
+    { label: 'In credit debt', value: summary.debt, icon: 'trending-down', tone: summary.debt ? 'danger' : '', href: '?status=debt', note: signedCredits(summary.totalDebt) + ' credits in total' },
+    { label: 'In credit surplus', value: summary.surplus, icon: 'trending-up', href: '?status=surplus', note: signedCredits(summary.totalSurplus) + ' credits in total' },
+  ] }) %>
+  <p class="policy-note"><%- include('../../partials/icon', { name: 'info', size: 18 }) %><span><strong>How targets work:</strong> adjusted target = required credits − balance carried in. A lecturer who finished last semester 4 credits short needs <%= credits(Number(semester.required_credits) + 4) %> this semester; one who finished 4 over needs <%= credits(Math.max(0, Number(semester.required_credits) - 4)) %>. The difference at the end is carried again, so balances compound indefinitely.<% if (semester.status === 'closed') { %> This semester is closed: figures are frozen.<% } %></span></p>
+  <section class="panel unified-records">
+    <div class="panel-heading">
+      <div><h2><%= semester.name %></h2><p><%= rows.length %> lecturers<%= status ? ' · ' + ({ debt: 'credit debt', surplus: 'credit surplus', balanced: 'balanced' })[status] + ' only' : '' %></p></div>
+      <form class="inline-filters" method="get" action="/loading" data-auto-submit-form>
+        <input type="hidden" name="semester" value="<%= semester.id %>">
+        <label><span class="sr-only">School</span><select name="school" data-auto-submit aria-label="School"><option value="">All schools</option><% for (const s of schools) { %><option value="<%= s.id %>" <%= schoolId === s.id ? 'selected' : '' %>><%= s.name %></option><% } %></select></label>
+        <label><span class="sr-only">Balance</span><select name="status" data-auto-submit aria-label="Balance"><option value="">Every balance</option><option value="debt" <%= status === 'debt' ? 'selected' : '' %>>Credit debt</option><option value="balanced" <%= status === 'balanced' ? 'selected' : '' %>>Balanced</option><option value="surplus" <%= status === 'surplus' ? 'selected' : '' %>>Credit surplus</option></select></label>
+      </form>
+    </div>
+    <% if (rows.length) { %>
+      <%- include('../../partials/table-controls') %>
+      <div class="table-wrap">
+        <table data-paginate class="load-table">
+          <thead><tr><th>Lecturer</th><th>School</th><th data-filter="select">Type</th><th class="numeric">Required</th><th class="numeric">Carried in</th><th class="numeric">Target</th><th class="numeric">Loaded</th><th data-filter="none" data-export="false">Progress</th><th class="numeric">Carried out</th><th>Status</th></tr></thead>
+          <tbody>
+            <% for (const row of rows) { %>
+              <tr>
+                <td><a class="table-link" href="/lecturers/<%= row.lecturer.id %>?semester=<%= semester.id %>"><%= row.lecturer.name %></a><span class="cell-subtitle"><%= row.lecturer.class_count %> classes<%= row.lecturer.active ? '' : ' · inactive' %></span></td>
+                <td><%= row.lecturer.school_code %></td>
+                <td><%= EMPLOYMENT[row.lecturer.employment_type] %></td>
+                <td class="numeric"><%= credits(row.required) %></td>
+                <td class="numeric"><%- include('../../partials/balance', { value: row.opening }) %></td>
+                <td class="numeric"><strong><%= credits(row.target) %></strong></td>
+                <td class="numeric"><%= credits(row.loaded + row.adjustment) %><% if (row.adjustment) { %><span class="cell-subtitle">incl. <%= signedCredits(row.adjustment) %> adj.</span><% } %></td>
+                <td><%- include('../../partials/load-meter', { loaded: row.loaded + row.adjustment, target: row.target }) %></td>
+                <td class="numeric"><%- include('../../partials/balance', { value: row.closing }) %></td>
+                <td><%- include('../../partials/status', { status: row.status }) %></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+      <%- include('../../partials/table-pagination') %>
+    <% } else { %>
+      <%- include('../../partials/empty', { icon: 'graduation-cap', heading: 'No lecturers to show', message: status ? 'No lecturer matches this balance filter.' : 'Add lecturers to your schools to start loading them.' }) %>
+    <% } %>
+  </section>
+<% } %>
+<%- include('../../partials/foot') %>

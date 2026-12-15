@@ -1,0 +1,22 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<form method="post" action="/delete/<%= type %>/<%= id %>" class="panel reward-form delete-review">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="fingerprint" value="<%= fingerprint %>">
+  <section class="form-section">
+    <div class="form-section-heading"><h2 class="danger-heading"><%- include('../../partials/icon', { name: 'trash-2', size: 18 }) %>Delete <span class="capitalize"><%= type %></span>: <%= label %></h2><p>Super Admin only. The record and everything listed below are removed permanently. An audit receipt is kept.</p></div>
+    <% if (deps.length) { %>
+      <dl class="overview-lines delete-deps"><% for (const d of deps) { %><div><dt><%= d.label %></dt><dd><%= d.count %></dd></div><% } %></dl>
+    <% } %>
+    <% if (blockers.length) { %>
+      <div class="signin-alert delete-blockers" role="alert"><%- include('../../partials/icon', { name: 'circle-alert', size: 18 }) %><span>Cannot delete yet: <%= blockers.map(b => b.label + (b.count > 1 ? ' (' + b.count + ')' : '')).join('; ') %>.</span></div>
+    <% } else { %>
+      <div class="form-grid"><%- include('../../partials/field', { name: 'confirmation', label: 'Type DELETE to confirm', maxlength: 10, hint: 'Capital letters. This cannot be undone.' }) %></div>
+    <% } %>
+  </section>
+  <div class="form-actions">
+    <button type="button" class="button" data-back>Keep it</button>
+    <% if (!blockers.length) { %><button class="button button-danger" type="submit"><%- include('../../partials/icon', { name: 'trash-2', size: 18 }) %>Permanently delete</button><% } %>
+  </div>
+</form>
+<%- include('../../partials/foot') %>

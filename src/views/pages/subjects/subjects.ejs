@@ -1,0 +1,39 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { action: { href: '/subjects/new', label: 'New subject', icon: 'plus' } }) %>
+<%- include('../../partials/stats', { stats: [
+  { label: 'Subjects', value: subjects.length, icon: 'book-open' },
+  { label: 'Active', value: subjects.filter(s => s.active).length, icon: 'circle-check', tone: 'success' },
+  { label: 'Shared by schools', value: subjects.filter(s => s.schoolIds.length > 1).length, icon: 'layers', help: 'Subjects offered to more than one school.' },
+  { label: 'Schools', value: schools.length, icon: 'school' },
+] }) %>
+<section class="panel">
+  <% if (subjects.length) { %>
+    <%- include('../../partials/table-controls') %>
+    <div class="table-wrap">
+      <table data-paginate>
+        <thead><tr><th>Code</th><th>Subject</th><th class="numeric">Credit hours</th><th>Level</th><th>Offered to</th><th>State</th><th class="table-actions">Actions</th></tr></thead>
+        <tbody>
+          <% for (const s of subjects) { %>
+            <tr class="<%= s.active ? '' : 'is-muted' %>">
+              <td><span class="cell-title"><%= s.code %></span></td>
+              <td><%= s.name %></td>
+              <td class="numeric"><%= credits(s.credit_hours) %></td>
+              <td><%= s.level || '—' %></td>
+              <td><%= s.school_codes || '—' %></td>
+              <td><%- include('../../partials/status', { status: s.active ? 'active' : 'inactive' }) %></td>
+              <td class="table-actions">
+                <a class="icon-button table-action" href="/classes/new?subject=<%= s.id %>" aria-label="New class for <%= s.code %>"><%- include('../../partials/icon', { name: 'circle-plus', size: 18 }) %></a>
+                <a class="icon-button table-action" href="/subjects/<%= s.id %>/edit" aria-label="Edit <%= s.code %>"><%- include('../../partials/icon', { name: 'pencil', size: 18 }) %></a>
+                <%- include('../../partials/delete-link', { type: 'subject', id: s.id, label: s.code }) %>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <%- include('../../partials/table-pagination') %>
+  <% } else { %>
+    <%- include('../../partials/empty', { icon: 'book-open', heading: 'No subjects yet', message: 'Add the subjects your schools offer. A subject can be shared by several schools.', href: '/subjects/new', label: 'New subject' }) %>
+  <% } %>
+</section>
+<%- include('../../partials/foot') %>

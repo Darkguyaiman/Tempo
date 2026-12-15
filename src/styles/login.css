@@ -1,0 +1,46 @@
+/* Login surface: fit the viewport when content permits, scroll when it needs room. */
+body:has(.login-layout) { --login-inset:clamp(12px,3svh,28px); background:var(--color-secondary); }
+body:has(.login-layout)>main { min-height:100svh; padding:var(--login-inset); display:grid; place-items:center; box-sizing:border-box; }
+.login-layout { width:min(1240px,100%); min-height:min(680px,calc(100svh - 2 * var(--login-inset))); display:grid; grid-template-columns:1fr 1fr; overflow:hidden; border-radius:16px; background:var(--color-card, white); box-shadow:0 18px 50px #87504214; }
+.login-story { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; gap:20px; padding:28px 32px; background:var(--tone-page, #fbf8f3); }
+.signin-brand { display:flex; align-items:center; gap:12px; color:var(--color-primary); font-size:24px; font-weight:800; letter-spacing:-.03em; }
+.signin-brand img { width:48px; height:48px; border-radius:12px; object-fit:contain; flex-shrink:0; }
+.login-art { display:block; width:100%; height:clamp(240px,40svh,380px); object-fit:contain; }
+.login-story-caption { text-align:center; max-width:42ch; }
+.login-story-title { font-size:23px; font-weight:800; line-height:1.35; letter-spacing:-.025em; color:var(--color-primary); text-wrap:balance; }
+.login-story-caption>p+p { margin-top:12px; font-size:13px; line-height:1.8; color:var(--muted); text-wrap:balance; }
+.signin-panel { display:grid; place-items:center; min-width:0; padding:32px 40px; background:var(--color-card, white); }
+.signin-card { width:100%; max-width:360px; }
+.login-branding { display:flex; align-items:center; justify-content:center; gap:24px; width:100%; }
+.signin-university { display:block; width:180px; height:auto; max-width:42%; margin:0; }
+.login-branding .signin-brand { font-size:21px; gap:10px; }
+.login-branding .signin-brand img { width:42px; height:42px; border-radius:0; }
+.signin-card header { margin-bottom:24px; }
+.signin-card h1 { font-size:clamp(29px,2.7vw,36px); color:var(--color-primary); letter-spacing:-.03em; }
+.signin-card header p { margin-top:8px; color:var(--muted); font-size:13px; }
+.signin-card form { display:flex; flex-direction:column; gap:18px; }
+.signin-card input:not([type=hidden]) { min-height:48px; background:var(--color-surface); }
+.signin-card form>.button { width:100%; min-height:48px; margin-top:4px; font-size:14px; }
+.signin-alert { display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:10px; border:1px solid var(--tone-warm-line, #efcabd); background:var(--tone-danger-tint, #fdf3ef); color:var(--tone-danger-text, #85362b); font-size:12px; font-weight:600; line-height:1.45; }
+.signin-alert>.icon { flex-shrink:0; }
+.signin-alert>span { min-width:0; }
+.signin-help { text-align:center; margin:20px auto 0; font-size:11px; color:var(--muted); max-width:38ch; line-height:1.7; }
+.password-field { position:relative; }
+.signin-card .password-field input { padding-right:50px; }
+.signin-card .password-toggle { position:absolute; right:3px; top:50%; transform:translateY(-50%); translate:none; width:40px; height:40px; min-height:40px; padding:0; border:0; background:transparent; color:var(--color-slate); }
+.signin-card .password-toggle:hover,.signin-card .password-toggle[aria-pressed=true] { background:var(--color-secondary); color:var(--color-primary); }
+.password-toggle span { display:flex; align-items:center; justify-content:center; }
+.signin-card .demo-credentials { padding:12px; margin-top:16px; overflow-wrap:anywhere; }
+@media(max-width:900px) { .login-story{padding:28px 24px;gap:20px;} .signin-panel{padding:28px;} .login-story-title{font-size:21px;} }
+@media(min-width:701px) and (max-height:740px) { .login-story{gap:16px;padding-block:24px;} .login-art{height:34svh;} .signin-panel{padding-block:24px;} .signin-university{width:160px;} .signin-card header{margin-bottom:18px;} .signin-card form{gap:12px;} .signin-help{margin-top:14px;} }
+@media(max-width:700px) { .login-layout{grid-template-columns:1fr;min-height:0;max-width:460px;} .login-story{padding:20px;gap:12px;} .signin-brand{font-size:21px;} .signin-brand img{width:36px;height:36px;border-radius:9px;} .login-art{height:clamp(0px,calc(100svh - 680px),140px);} .login-story-caption{display:none;} .signin-panel{padding:24px;} .signin-university{width:140px;max-width:45%;} .login-branding{gap:16px;} .login-branding .signin-brand{font-size:17px;gap:7px;} .login-branding .signin-brand img{width:32px;height:32px;} .signin-card header{margin-bottom:18px;} .signin-card h1{font-size:29px;} .signin-card form{gap:14px;} .signin-help{margin-top:16px;} }
+@media(max-width:700px) and (max-height:700px) { .login-art{display:none;} .login-story{padding:14px;} .signin-panel{padding:20px 24px;} .signin-university{width:130px;} .signin-card form{gap:10px;} }
+
+
+@media (min-width:701px) and (max-width:1100px) { .login-branding{flex-wrap:wrap;gap:12px;} .signin-university{max-width:100%;} }
+@media (max-width:380px) { .login-branding{gap:10px;} .signin-university{width:115px;} .login-branding .signin-brand{font-size:15px;gap:5px;} .login-branding .signin-brand img{width:28px;height:28px;} }
+@layer components {
+  .signin-install { display: flex; }
+  .signin-install-button { width: 100%; min-height: 46px; color: var(--color-primary); background: var(--color-card, white); border: 1px solid var(--line); font-size: 14px; }
+  .signin-install-button:hover { background: var(--color-secondary); }
+}

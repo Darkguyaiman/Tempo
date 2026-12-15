@@ -1,0 +1,100 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { semesterPicker: true, action: user.isStaff && !own ? { href: '/lecturers/' + record.id + '/edit', label: 'Edit lecturer', icon: 'pencil' } : null }) %>
+<% if (!record.active) { %><p class="policy-note"><%- include('../../partials/icon', { name: 'circle-slash', size: 18 }) %><span>This lecturer is inactive. Open semesters no longer add to their requirement.</span></p><% } %>
+<% if (current) { %>
+  <%- include('../../partials/stats', { stats: [
+    { label: 'Adjusted target', value: credits(current.target), icon: 'gauge', note: credits(current.required) + ' required, ' + (current.opening ? signedCredits(current.opening) + ' carried in' : 'nothing carried in'), help: 'Required credits minus the balance carried in. Debt raises the target, surplus lowers it.' },
+    { label: 'Loaded', value: credits(current.loaded + current.adjustment), icon: 'sigma', note: classes.filter(c => c.status === 'open').length + ' classes' + (current.adjustment ? ' · ' + signedCredits(current.adjustment) + ' adjustments' : '') },
+    { label: current.remaining ? 'Still to load' : 'Target met', value: current.remaining ? credits(current.remaining) : 'Yes', icon: current.remaining ? 'hourglass' : 'circle-check', tone: current.remaining ? '' : 'success' },
+    { label: 'Carried forward', value: signedCredits(current.closing), icon: current.closing < 0 ? 'trending-down' : 'trending-up', tone: current.closing < 0 ? 'danger' : 'success', note: current.frozen ? 'Frozen when the semester closed' : 'Live until the semester closes' },
+  ] }) %>
+<% } else if (semester) { %>
+  <p class="policy-note"><%- include('../../partials/icon', { name: 'info', size: 18 }) %><span>Not tracked in <%= semester.code %>: the semester ends before this lecturer’s tracking date<%= record.active ? '' : ', or they are inactive with nothing loaded' %>.</span></p>
+<% } %>
+<div class="detail-grid">
+  <div>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Classes in <%= semester ? semester.code : 'this semester' %></h2><p><%= semester ? semester.name : '' %></p></div></div>
+      <% if (classes.length) { %>
+        <div class="table-wrap"><table data-controls-skip>
+          <thead><tr><th>Class</th><th>Schedule</th><th>Room</th><th>Role</th><th class="numeric">Credits</th><% if (editable) { %><th class="table-actions">Actions</th><% } %></tr></thead>
+          <tbody>
+            <% for (const cls of classes) { %>
+              <tr class="<%= cls.status === 'cancelled' ? 'is-muted' : '' %>">
+                <td><% if (user.isStaff) { %><a class="table-link" href="/classes/<%= cls.id %>"><%= cls.subject_code %><%= cls.section ? ' · ' + cls.section : '' %></a><% } else { %><span class="cell-title"><%= cls.subject_code %><%= cls.section ? ' · ' + cls.section : '' %></span><% } %><span class="cell-subtitle"><%= cls.subject_name %> · <%= MODES[cls.mode] %> · <%= cls.student_count %> students<%= cls.co_teachers ? ' · with ' + cls.co_teachers : '' %><%= cls.status === 'cancelled' ? ' · cancelled, not counted' : '' %></span></td>
+                <td><%= schedule(cls) %></td>
+                <td><%= cls.room_code || '—' %></td>
+                <td><%- include('../../partials/status', { status: cls.role }) %></td>
+                <td class="numeric"><strong><%= credits(cls.credited) %></strong></td>
+                <% if (editable) { %><td class="table-actions"><form method="post" action="/assignments/<%= cls.assignment_id %>/remove"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="return_to" value="lecturer"><button class="icon-button table-action" aria-label="Remove from <%= cls.subject_code %>" data-confirm="Remove <%= record.name %> from <%= cls.subject_code %>? Their loaded credits drop by <%= credits(cls.credited) %>."><%- include('../../partials/icon', { name: 'x', size: 18 }) %></button></form></td><% } %>
+              </tr>
+            <% } %>
+          </tbody>
+        </table></div>
+      <% } else { %>
+        <%- include('../../partials/empty', { icon: 'presentation', heading: 'No classes loaded', message: editable ? 'Load a class using the panel on the right.' : 'No classes are loaded for this semester.' }) %>
+      <% } %>
+    </section>
+    <section class="panel section-spacer">
+      <div class="panel-heading"><div><h2>Balance history<%- include('../../partials/dashboard-info', { label: 'Balance history', explanation: 'Each semester starts with the balance carried out of the previous one. Closed semesters are frozen; open ones update live as classes are loaded.' }) %></h2><p>Opening balance before tracking: <%= signedCredits(record.opening_balance) %></p></div></div>
+      <% if (ledger.length) { %><%- include('../../partials/ledger-table') %><% } else { %><%- include('../../partials/empty', { icon: 'sigma', heading: 'No semesters yet', message: 'Balances start with the first semester after the tracking date.' }) %><% } %>
+    </section>
+    <% if (adjustments.length) { %>
+      <section class="panel section-spacer">
+        <div class="panel-heading"><div><h2>Credit adjustments</h2><p>Manual corrections such as supervision or release time</p></div></div>
+        <div class="table-wrap"><table data-controls-skip><thead><tr><th>Semester</th><th class="numeric">Credits</th><th>Reason</th><th>Recorded by</th><% if (canDelete) { %><th class="table-actions">Actions</th><% } %></tr></thead><tbody>
+          <% for (const a of adjustments) { %><tr><td><%= a.semester_code %></td><td class="numeric"><strong><%= signedCredits(a.credits) %></strong></td><td><%= a.reason %></td><td><%= a.created_by_name || '—' %><span class="cell-subtitle"><%= formatDateTime(a.created_at) %></span></td><% if (canDelete) { %><td class="table-actions"><%- include('../../partials/delete-link', { type: 'adjustment', id: a.id, label: 'adjustment' }) %></td><% } %></tr><% } %>
+        </tbody></table></div>
+      </section>
+    <% } %>
+  </div>
+  <aside class="panel action-panel">
+    <div class="panel-heading"><h2><%= own ? 'Your profile' : 'Next actions' %></h2></div>
+    <dl class="detail-list compact-list">
+      <div><dt>School</dt><dd><%= record.school_name %></dd></div>
+      <div><dt>Employment</dt><dd><%= EMPLOYMENT[record.employment_type] %></dd></div>
+      <div><dt>Requirement</dt><dd><%= record.required_credits_override !== null ? credits(record.required_credits_override) + ' credits (custom)' : 'Semester default' %></dd></div>
+      <div><dt>Tracked from</dt><dd><%= formatDate(record.active_from) %></dd></div>
+      <% if (record.email) { %><div><dt>Email</dt><dd><%= record.email %></dd></div><% } %>
+    </dl>
+    <% if (editable && record.active) { %>
+      <div class="action-forms">
+        <details class="action-disclosure" open>
+          <summary><%- include('../../partials/icon', { name: 'circle-plus', size: 18 }) %>Load into a class<%- include('../../partials/icon', { name: 'chevron-down', size: 16 }) %></summary>
+          <% if (available.length) { %>
+            <form method="post" action="/lecturers/<%= record.id %>/classes" data-class-load>
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <label class="field"><span>Class <span class="required" aria-hidden="true">*</span></span>
+                <select name="class_id" required data-class-select>
+                  <option value="">Choose class</option>
+                  <% for (const c of available) { %><option value="<%= c.id %>" data-credits="<%= c.credit_hours %>"><%= c.subject_code %><%= c.section ? ' · ' + c.section : '' %> · <%= c.subject_name %> (<%= credits(c.credit_hours) %> cr<%= c.lecturer_count ? ', ' + c.lecturer_count + ' loaded' : '' %>)</option><% } %>
+                </select>
+              </label>
+              <%- include('../../partials/field', { name: 'credit_hours', label: 'Credits awarded', type: 'number', step: '0.5', max: 40, value: '', hint: 'Filled from the subject when you pick a class.' }) %>
+              <%- include('../../partials/field', { name: 'role', label: 'Role', value: 'lead', options: [{ value: 'lead', label: 'Lead lecturer' }, { value: 'co_teacher', label: 'Co-teacher (pair teaching)' }] }) %>
+              <button class="button button-primary" type="submit"><%- include('../../partials/icon', { name: 'check', size: 18 }) %>Load class</button>
+            </form>
+          <% } else { %><p class="muted action-text">No open classes are available. Create one under Classes first.</p><% } %>
+        </details>
+        <details class="action-disclosure">
+          <summary><%- include('../../partials/icon', { name: 'notebook-pen', size: 18 }) %>Adjust credits<%- include('../../partials/icon', { name: 'chevron-down', size: 16 }) %></summary>
+          <form method="post" action="/lecturers/<%= record.id %>/adjustments">
+            <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="semester_id" value="<%= semester.id %>">
+            <%- include('../../partials/field', { name: 'credits', label: 'Credits (+ or −)', type: 'number', step: '0.5', min: -100, max: 100, value: '', hint: 'Positive credits the lecturer, e.g. +2 for project supervision.' }) %>
+            <%- include('../../partials/field', { name: 'reason', label: 'Reason', maxlength: 300 }) %>
+            <button class="button button-primary" type="submit">Record adjustment</button>
+          </form>
+        </details>
+      </div>
+    <% } else if (!own) { %>
+      <div class="action-empty"><%- include('../../partials/icon', { name: semester && semester.status === 'closed' ? 'lock' : 'eye', size: 26 }) %><p><%= semester && semester.status === 'closed' ? 'This semester is closed. Loading is frozen.' : record.active ? 'You can view this lecturer.' : 'Reactivate this lecturer to load classes.' %></p></div>
+    <% } %>
+    <% if (user.isStaff && !own) { %>
+      <div class="action-forms action-footer">
+        <form method="post" action="/lecturers/<%= record.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="button" type="submit" data-confirm="<%= record.active ? 'Deactivate this lecturer? Open semesters stop adding to their requirement.' : 'Reactivate this lecturer?' %>"><%- include('../../partials/icon', { name: record.active ? 'circle-slash' : 'circle-check', size: 18 }) %><%= record.active ? 'Deactivate lecturer' : 'Reactivate lecturer' %></button></form>
+        <% if (!record.user_id) { %><a class="button" href="/settings/users/new?lecturer=<%= record.id %>"><%- include('../../partials/icon', { name: 'key-round', size: 18 }) %>Create sign-in</a><% } %>
+      </div>
+    <% } %>
+  </aside>
+</div>
+<%- include('../../partials/foot') %>

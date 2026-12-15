@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#875042">
+    <meta name="csrf-token" content="<%= csrf %>">
+    <title><%= title %> · <%= appName %></title>
+    <link rel="icon" href="/assets/favicon-32.png?v=tempo-original-3" type="image/png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon-192.png?v=tempo-original-3" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=tempo-original-3">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="application-name" content="<%= appName %>">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="<%= appName %>">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <script src="/assets/theme-boot.js"></script>
+    <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/app.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body class="app-shell">
+    <% if (user) { %>
+      <%- include('sidebar') %>
+      <div class="workspace">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <button class="icon-button mobile-menu" data-mobile-menu aria-label="Open navigation"><%- include('icon', { name: 'menu' }) %></button>
+            <a href="/">Workspace</a>
+            <%- include('icon', { name: 'chevron-right', size: 14 }) %>
+            <span><%= title %></span>
+          </div>
+          <div class="topbar-role">
+            <% if (semester) { %>
+              <span class="badge badge-semester"><%- include('icon', { name: 'calendar-range', size: 14 }) %><%= semester.code %></span>
+            <% } %>
+            <% if (demo) { %>
+              <span class="badge badge-purple">Demo workspace</span>
+            <% } %>
+            <%- include('icon', { name: 'shield-check', size: 16 }) %>
+            <span><%= roleLabels[user.role] %></span>
+          </div>
+        </header>
+        <main class="main-content" id="main-content">
+          <% if (flash) { %>
+            <div data-toast data-toast-type="<%= flash.type||'success' %>" hidden><%= flash.message %></div>
+          <% } %>
+        <% } else { %>
+          <main id="main-content">
+          <% } %>

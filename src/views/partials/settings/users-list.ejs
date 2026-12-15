@@ -1,0 +1,26 @@
+<% if (user.role !== 'super_admin') { %><p class="policy-note"><%- include('../icon', { name: 'shield-check', size: 18 }) %><span><%= user.role === 'admin' ? 'You can create sign-in accounts for lecturers in your schools.' : 'Management accounts are created by a Super Admin. You can create Admin and Lecturer accounts and assign admins to schools.' %></span></p><% } %>
+<section class="panel">
+  <%- include('../table-controls') %>
+  <div class="table-wrap"><table data-paginate>
+    <thead><tr><th>Name</th><th>Email</th><th data-filter="select">Access role</th><th>Scope</th><th>State</th><th class="table-actions">Actions</th></tr></thead>
+    <tbody>
+      <% for (const a of accounts) { %>
+        <tr class="<%= a.active ? '' : 'is-muted' %>">
+          <td><span class="cell-title"><%= a.name %></span><% if (a.id === user.id) { %><span class="cell-subtitle">You</span><% } %></td>
+          <td><%= a.email %></td>
+          <td><%= roleLabels[a.role] %></td>
+          <td><%= a.role === 'admin' ? (a.admin_schools || 'No schools assigned') : a.role === 'lecturer' ? (a.lecturer_name ? a.lecturer_name + ' · ' + a.lecturer_school_code : 'Not linked') : 'All schools' %></td>
+          <td><%- include('../status', { status: a.active ? 'active' : 'inactive' }) %></td>
+          <td class="table-actions">
+            <% if (a.manageable) { %>
+              <a class="icon-button table-action" href="/settings/users/<%= a.id %>/edit" aria-label="Edit <%= a.name %>"><%- include('../icon', { name: 'pencil', size: 18 }) %></a>
+              <form method="post" action="/settings/users/<%= a.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="icon-button table-action" aria-label="<%= a.active ? 'Deactivate' : 'Activate' %> <%= a.name %>" data-confirm="<%= a.active ? 'Deactivate this account? It will be signed out and cannot sign in.' : 'Reactivate this account?' %>"><%- include('../icon', { name: a.active ? 'circle-slash' : 'circle-check', size: 18 }) %></button></form>
+            <% } %>
+            <% if (a.id !== user.id) { %><%- include('../delete-link', { type: 'user', id: a.id, label: a.name }) %><% } %>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table></div>
+  <%- include('../table-pagination') %>
+</section>

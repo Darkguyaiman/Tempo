@@ -1,0 +1,9 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { action: canAdd ? { href: '/settings/' + section + '/new', label: config.add } : null }) %>
+<div class="settings-layout">
+  <%- include('../../partials/settings-nav') %>
+  <div class="settings-content">
+    <%- include('../../partials/settings/' + section + '-list') %>
+  </div>
+</div>
+<%- include('../../partials/foot') %>

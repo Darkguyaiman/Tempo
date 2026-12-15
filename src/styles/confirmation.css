@@ -1,0 +1,11 @@
+@layer components {
+ .confirmation-modal {width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--color-card, #fff);color:var(--color-navy);box-shadow:0 16px 48px #36191526;overflow:auto;}
+ .confirmation-modal::backdrop {background:#36191566;}
+ .confirmation-modal[open] {animation:confirmation-enter 180ms cubic-bezier(.22,1,.36,1);}
+ .confirmation-content {padding:24px;}
+ .confirmation-content h2 {font-size:18px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;}
+ .confirmation-content p {margin-top:10px;font-size:13px;line-height:1.7;color:var(--muted);}
+ .confirmation-actions {display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--line);}
+ @media(max-width:480px){.confirmation-actions .button {flex:1;justify-content:center;}}
+}
+@keyframes confirmation-enter {from {opacity:0;transform:translateY(8px) scale(.98);}to {opacity:1;transform:translateY(0) scale(1);}}

@@ -1,0 +1,58 @@
+/* Your account: one quiet row (picture, name, actions) above the detail list.
+   State changes cross-fade in place; nothing in the row changes size. */
+@layer components {
+  .avatar>img {object-fit:cover;}
+  .avatar>svg[data-blobatar] {width:100%;height:100%;border-radius:inherit;}
+  .avatar [data-blobatar-eyes] {transform:translate(calc(var(--mo-track-x,0) * 4px),calc(var(--mo-track-y,0) * 4px));}
+
+  .profile-panel {margin-bottom:24px;}
+
+  .profile-row {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;
+    gap:18px;
+    margin:0 24px;
+    padding:4px 0 22px;
+    border-radius:12px;
+    transition:background-color .2s ease, box-shadow .2s ease;
+  }
+  /* Dropping a file: a soft wash over the whole row, no dashed borders. */
+  .profile-row.is-dragging {background:var(--color-secondary);box-shadow:0 0 0 10px var(--color-secondary);}
+
+  .profile-photo {position:relative;width:72px;height:72px;flex-shrink:0;}
+  .avatar.profile-avatar {width:72px;height:72px;border-radius:18px;background:var(--color-secondary);}
+  .avatar.profile-avatar>:is(img,svg) {border-radius:18px;}
+  .profile-photo-preview {
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;
+    opacity:0;transform:scale(.96);visibility:hidden;
+    transition:opacity .28s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .profile-row.is-pending .profile-photo-preview {opacity:1;transform:none;visibility:visible;}
+  .profile-photo-preview {transition:opacity .28s ease, transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s linear .28s;}
+  .profile-row.is-pending .profile-photo-preview {transition-delay:0s;}
+
+  .profile-identity {display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .profile-identity strong {font-size:15px;letter-spacing:-.01em;overflow-wrap:anywhere;}
+  .profile-note {font-size:12px;color:var(--muted);transition:color .2s ease;}
+  .profile-row.is-pending .profile-note {color:var(--color-primary);}
+  .profile-hint {font-size:11px;color:var(--muted);opacity:.85;}
+
+  /* Two button sets share one grid cell and fade between each other. */
+  .profile-actions {display:grid;justify-items:end;}
+  .profile-actions-set {grid-area:1/1;display:flex;gap:8px;transition:opacity .2s ease, transform .2s ease;}
+  .profile-actions-set[inert] {opacity:0;transform:translateY(4px);pointer-events:none;}
+  .button-quiet {background:transparent;border-color:transparent;color:var(--muted);}
+  .button-quiet:hover {background:var(--color-secondary);border-color:transparent;color:var(--color-navy);}
+
+  .profile-details {padding:0 24px 8px;border-top:1px solid var(--line);}
+}
+@media(max-width:900px){.account-password-form .form-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){
+  .profile-row {grid-template-columns:auto minmax(0,1fr);margin:0 18px;row-gap:14px;}
+  .profile-actions {grid-column:1/-1;justify-items:stretch;}
+  .profile-actions-set .button {flex:1;}
+  .profile-details {padding:0 18px 8px;}
+}
+@media(prefers-reduced-motion:reduce){.avatar [data-blobatar-eyes]{transform:none;}}
+@media (hover:none), (pointer:coarse) { .profile-drop-hint { display:none; } }

@@ -1,0 +1,2 @@
+<% const value = Number(locals.value) || 0; const tone = value < 0 ? 'debt' : value > 0 ? 'surplus' : 'even'; %>
+<span class="balance balance-<%= tone %>" title="<%= value < 0 ? 'Credit debt: must teach more' : value > 0 ? 'Credit surplus: may teach less' : 'Balanced' %>"><%= signedCredits(value) %></span>

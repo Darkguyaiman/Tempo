@@ -1,0 +1,12 @@
+<section class="panel">
+  <%- include('../table-controls') %>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Room</th><th data-filter="select">Type</th><th class="numeric">Capacity</th><th data-filter="select">Kind</th><th class="numeric">Classes (open semesters)</th><th>State</th><th class="table-actions">Actions</th></tr></thead>
+    <tbody>
+      <% for (const r of rooms) { %><tr class="<%= r.active ? '' : 'is-muted' %>"><td><span class="cell-title"><%= r.code %></span></td><td><%= r.room_type %></td><td class="numeric"><%= r.capacity %></td><td><%= r.online ? 'Online' : 'Physical' %></td><td class="numeric"><%= r.class_count %></td><td><%- include('../status', { status: r.active ? 'active' : 'inactive' }) %></td>
+        <td class="table-actions"><a class="icon-button table-action" href="/settings/rooms/<%= r.id %>/edit" aria-label="Edit <%= r.code %>"><%- include('../icon', { name: 'pencil', size: 18 }) %></a><%- include('../delete-link', { type: 'room', id: r.id, label: r.code }) %></td></tr><% } %>
+    </tbody>
+  </table></div>
+  <%- include('../table-pagination') %>
+  <% if (!rooms.length) { %><%- include('../empty', { icon: 'door-open', heading: 'No rooms yet', message: 'Add rooms to schedule classes and check capacity.' }) %><% } %>
+</section>

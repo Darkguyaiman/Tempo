@@ -1,0 +1,22 @@
+<form method="post" action="/settings/policy" class="panel reward-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <section class="form-section">
+    <div class="form-section-heading"><h2>Credits per semester</h2><p>New semesters copy these values. Each semester keeps its own copy, so changing the policy never rewrites history.</p></div>
+    <div class="form-grid">
+      <%- include('../field', { name: 'required_credits', label: 'Required credits (full-time)', type: 'number', step: '0.5', max: 200, value: settings.required_credits }) %>
+      <%- include('../field', { name: 'part_time_required_credits', label: 'Required credits (part-time)', type: 'number', step: '0.5', max: 200, value: settings.part_time_required_credits, hint: '0 means part-time lecturers never build up debt.' }) %>
+      <%- include('../field', { name: 'balance_tolerance', label: 'Balanced tolerance', type: 'number', step: '0.5', max: 20, value: settings.balance_tolerance, hint: 'A closing balance within ± this many credits shows as Balanced. It is still carried forward.' }) %>
+      <label class="field checkbox-field" data-wide="true"><span>Open semesters</span><span class="checkbox-line"><input type="checkbox" name="apply_to_open" value="1"> Also apply the new requirements to semesters that are not closed</span><small>Closed semesters are never changed.</small></label>
+    </div>
+  </section>
+  <section class="form-section policy-explainer">
+    <div class="form-section-heading"><h2>How balances compound</h2></div>
+    <ol>
+      <li><strong>Adjusted target</strong> = required credits − balance carried in.</li>
+      <li><strong>Carried out</strong> = balance carried in + credits loaded + adjustments − required credits.</li>
+      <li>A negative balance is <strong>credit debt</strong>: the lecturer must teach more next semester. A positive balance is <strong>credit surplus</strong>: they may teach less.</li>
+      <li>Every semester starts from the previous semester’s carried-out balance, so balances keep compounding indefinitely.</li>
+    </ol>
+  </section>
+  <div class="form-actions"><button class="button button-primary" type="submit"><%- include('../icon', { name: 'check', size: 18 }) %>Save load policy</button></div>
+</form>

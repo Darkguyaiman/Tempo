@@ -1,0 +1,134 @@
+@layer components {
+  .table-entry-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .filter-form.table-filter-toolbar {
+    align-items: center;
+    gap: 10px;
+  }
+  .table-filter-toolbar [hidden] {
+    display: none;
+  }
+  .filter-form.table-filter-toolbar .table-search-field {
+    flex: 1;
+    min-width: 180px;
+    margin: 0;
+  }
+  .table-search-field > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .filter-form.table-filter-toolbar .table-search-field input {
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+  .filter-form.table-filter-toolbar > .button {
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+  .filter-form.table-filter-toolbar .table-search-button {
+    width: 38px;
+    min-width: 38px;
+    padding: 0;
+  }
+  .table-filter-trigger {
+    gap: 7px;
+  }
+  .table-filter-error {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-basis: 100%;
+    font-size: 12px;
+    color: var(--tone-danger-text, #8f3a2b);
+  }
+  .table-filter-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(100%, 440px);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--line);
+    background: var(--color-card, white);
+    color: var(--color-navy);
+    overflow: visible;
+  }
+  .table-filter-drawer::backdrop {
+    background: rgb(22 30 34 / 38%);
+    transition: background-color 220ms;
+  }
+  .table-filter-drawer.is-closing::backdrop {
+    background: transparent;
+  }
+  @starting-style {
+    .table-filter-drawer[open]::backdrop {
+      background: transparent;
+    }
+  }
+  html:has(.table-filter-drawer[open]) {
+    overflow: hidden;
+  }
+  .table-filter-layout {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100%;
+  }
+  .table-filter-header,
+  .table-filter-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+  }
+  .table-filter-header {
+    border-bottom: 1px solid var(--line);
+  }
+  .table-filter-header h2 {
+    font-size: 16px;
+  }
+  .table-filter-footer {
+    border-top: 1px solid var(--line);
+  }
+  .table-filter-fields {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+    padding: 24px 20px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .filter-form.table-filter-toolbar .table-filter-fields .field {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+  }
+  .table-filter-status {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .table-filter-feedback {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+  @media (max-width: 600px) {
+    .filter-form.table-filter-toolbar .table-search-field {
+      min-width: 150px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .table-filter-drawer::backdrop {
+      transition: none;
+    }
+  }
+}

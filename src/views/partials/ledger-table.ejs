@@ -1,0 +1,19 @@
+<div class="table-wrap">
+  <table class="ledger-table">
+    <thead><tr><th>Semester</th><th class="numeric">Required</th><th class="numeric">Carried in</th><th class="numeric">Adjusted target</th><th class="numeric">Loaded</th><th class="numeric">Adjustments</th><th class="numeric">Carried out</th><th>Status</th></tr></thead>
+    <tbody>
+      <% for (const row of [...ledger].reverse()) { %>
+        <tr class="<%= semester && row.semester_id === semester.id ? 'is-current' : '' %>">
+          <td><span class="cell-title"><%= row.semester_code %></span><span class="cell-subtitle"><%= row.semester_name %><%= row.frozen ? ' · frozen' : row.semester_status === 'planning' ? ' · planning' : ' · live' %></span></td>
+          <td class="numeric"><%= credits(row.required) %></td>
+          <td class="numeric"><%- include('balance', { value: row.opening }) %></td>
+          <td class="numeric"><strong><%= credits(row.target) %></strong></td>
+          <td class="numeric"><%= credits(row.loaded) %></td>
+          <td class="numeric"><%= row.adjustment ? signedCredits(row.adjustment) : '—' %></td>
+          <td class="numeric"><%- include('balance', { value: row.closing }) %></td>
+          <td><%- include('status', { status: row.status }) %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

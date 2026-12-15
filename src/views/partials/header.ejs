@@ -1,0 +1,21 @@
+<div class="page-header">
+  <div>
+    <h1><%= title %></h1>
+    <% if (description) { %>
+      <p><%= description %></p>
+    <% } %>
+  </div>
+  <% if (locals.action || locals.secondaryAction || locals.semesterPicker) { %>
+    <div class="page-header-actions">
+      <% if (locals.semesterPicker) { %>
+        <%- include('semester-picker') %>
+      <% } %>
+      <% if (locals.secondaryAction) { %>
+        <a class="button<%= secondaryAction.variant === 'primary' ? ' button-primary' : '' %>" href="<%= secondaryAction.href %>"><%- include('icon', { name: secondaryAction.icon || 'settings', size: 18 }) %><%= secondaryAction.label %></a>
+      <% } %>
+      <% if (locals.action) { %>
+        <a class="button button-primary" href="<%= action.href %>"><%- include('icon', { name: action.icon || 'plus', size: 18 }) %><%= action.label %></a>
+      <% } %>
+    </div>
+  <% } %>
+</div>

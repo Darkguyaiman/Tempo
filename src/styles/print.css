@@ -1,0 +1,105 @@
+.print-header, .print-footer, .print-balance-caption { display: none; }
+
+@page {
+  size: A4;
+  margin: 15mm 13mm 17mm;
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Manrope Variable", sans-serif;
+    font-size: 8pt;
+    color: #5f5847;
+  }
+}
+
+@media print {
+  html, body.app-shell { background: #fff !important; color: #20202a; font-size: 10pt; }
+  body.app-shell { display: block; min-height: 0; }
+  .app-shell .workspace, .app-shell .main-content {
+    display: block; width: auto; min-width: 0; min-height: 0; max-width: none;
+    margin: 0 !important; padding: 0 !important;
+  }
+  .app-shell :is(.sidebar, .sidebar-backdrop, .topbar, .app-footer, .page-header,
+    .no-print, .quick-actions, .filter-bar, .filter-form, .pagination, .table-controls,
+    .table-filter-form, .table-filters, .action-panel, .form-actions, .skip-link,
+    .export-excel, .icon-button, .dashboard-info, dialog, #action-tooltip, [data-slot="toast-viewport"]) {
+    display: none !important;
+  }
+  .app-shell .print-header { display: block; margin-bottom: 7mm; break-inside: avoid; }
+  .print-letterhead { display: flex; align-items: center; justify-content: space-between; gap: 8mm; padding-bottom: 6mm; }
+  .print-brand { display: flex; align-items: center; gap: 3mm; }
+  .print-brand img { flex: none; }
+  .print-brand strong { display: block; font-size: 16pt; font-weight: 800; line-height: 1.25; }
+  .print-brand span { display: block; margin-top: 1mm; font-size: 8pt; color: #5f5847; }
+  .print-company-logo { object-fit: contain; flex: none; }
+  .print-document-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm; padding: 4mm 0 5mm; border-bottom: 2px solid #875042; }
+  .print-document-heading > div { min-width: 0; }
+  .print-document-heading h1 { margin: 0; font-size: 21pt; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
+  .print-document-heading p { margin-top: 2mm; font-size: 11pt; overflow-wrap: anywhere; }
+  .print-document-heading dl { flex: none; text-align: right; font-size: 8pt; }
+  .print-document-heading dl > div + div { margin-top: 2mm; }
+  .print-header dt { color: #5f5847; font-size: 8pt; }
+  .print-header dd { margin: 0; font-weight: 700; }
+  .print-document-period { padding-top: 4mm; }
+  .print-document-period > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2mm 5mm; }
+  .app-shell .print-balance-caption { display: block; margin-bottom: 3mm; font-size: 8pt; color: #5f5847; }
+  .app-shell .statistics-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; break-inside: avoid; }
+  .app-shell .statistic-card { min-width: 0; padding: 3mm; border: 1px solid #ddd5c8; border-radius: 0; box-shadow: none; background: #fff; }
+  .app-shell .statistic-card dt { font-size: 8pt; color: #5f5847; }
+  .app-shell .statistic-card dd { font-size: 13pt; margin-top: 2mm; white-space: normal; overflow-wrap: anywhere; }
+  .app-shell .statistic-icon { display: none; }
+  .app-shell .panel { break-inside: auto; border: 0; border-radius: 0; box-shadow: none; background: #fff; }
+  .app-shell .section-spacer { margin-top: 6mm; }
+  .app-shell .panel-heading { padding: 0 0 3mm; break-after: avoid; }
+  .app-shell .panel-heading h2 { font-size: 12pt; }
+  .app-shell .table-wrap { overflow: visible; max-height: none; border-radius: 0; }
+  .app-shell table { width: 100%; min-width: 0 !important; table-layout: auto; font-size: 8.5pt; }
+  .app-shell thead { display: table-header-group; }
+  .app-shell tr { break-inside: avoid; }
+  .app-shell :is(th, td) { position: static; padding: 3mm 2mm; white-space: normal; overflow-wrap: anywhere; border-bottom: 1px solid #e3ddd3; }
+  .app-shell thead th { background: #f6ece5 !important; color: #3d221b; font-size: 8pt; font-weight: 800; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .app-shell .numeric { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+  .app-shell .statement tbody tr:not(.statement-opening):not(.statement-closing) :is(td:first-child, td:nth-child(3)) { white-space: nowrap; }
+  .app-shell .statement-closing { border-top: 2px solid #875042; font-weight: 800; }
+  .app-shell .statement-note { padding: 4mm 0 0; font-size: 8pt; line-height: 1.6; color: #5f5847; }
+  .app-shell a { color: inherit; text-decoration: none; }
+  .app-shell .table-actions { display: none; }
+  .app-shell .print-footer { display: flex; justify-content: space-between; gap: 5mm; margin-top: 7mm; padding-top: 3mm; border-top: 1px solid #ddd5c8; color: #5f5847; font-size: 7.5pt; break-inside: avoid; }
+  /* Include all matching rows, including subsequent client-side pages. */
+  @layer base {
+    .app-shell tr[data-print-match="true"] { display: table-row !important; }
+    .app-shell tr[data-print-match="false"] { display: none !important; }
+  }
+}
+
+/* Use a compact account summary instead of dashboard cards on doctor statements. */
+.doctor-print-summary,.claimed-case-print-status,.claimed-case-print-total {display:none;}
+@media print {
+ .app-shell .doctor-print-summary {display:block;margin:0 0 6mm;break-inside:avoid;}
+ .doctor-print-summary h2 {font-size:10pt;display:flex;justify-content:space-between;padding-bottom:2mm;border-bottom:1px solid #ddd5c8;}
+ .doctor-print-summary h2 span {font-size:8pt;font-weight:400;color:#5f5847;}
+ .doctor-print-balances {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm;padding:3mm 0;border-bottom:1px solid #ddd5c8;}
+ .doctor-print-balances dt {font-size:8pt;color:#5f5847;margin-bottom:1.5mm;}
+ .doctor-print-balances dd {margin:0;font-size:13pt;line-height:1.4;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;}
+ .doctor-print-summary>p {font-size:8pt;line-height:1.5;color:#5f5847;margin-top:2mm;}
+ .app-shell .doctor-claimed-cases .claimed-cases-intro {break-inside:avoid;break-after:avoid;}
+ .app-shell .doctor-claimed-cases .claimed-cases-explanation {padding:0 0 3mm;break-after:avoid;}
+ .app-shell .doctor-claimed-cases table {table-layout:fixed;}
+ .app-shell .doctor-claimed-cases :is(th,td) {font-size:7.5pt;padding:2.5mm 1.4mm;}
+ .app-shell .doctor-claimed-cases thead th:nth-child(1) {width:11%;}
+ .app-shell .doctor-claimed-cases thead th:nth-child(2) {width:9%;}
+ .app-shell .doctor-claimed-cases thead th:nth-child(3) {width:11%;}
+ .app-shell .doctor-claimed-cases thead th:nth-child(4) {width:21%;}
+ .app-shell .doctor-claimed-cases thead th:nth-child(5) {width:17%;}
+ .app-shell .doctor-claimed-cases thead th:nth-child(6) {width:11%;}
+ .app-shell .doctor-claimed-cases thead th:nth-child(7) {width:9%;}
+ .app-shell .doctor-claimed-cases thead th:nth-child(9) {width:11%;}
+ .app-shell .doctor-claimed-cases .claimed-case-status,.app-shell .doctor-claimed-cases .claimed-case-screen-total {display:none !important;}
+ .app-shell .doctor-claimed-cases .claimed-case-print-total {display:table-row !important;}
+ .app-shell .doctor-claimed-cases .claimed-case-print-status {display:block;font-size:6.5pt;font-weight:400;white-space:normal;margin-top:1mm;text-transform:capitalize;}
+ .app-shell .doctor-claimed-cases .cell-title {font:inherit;}
+ .app-shell .doctor-claimed-cases .case-price-note {font-size:6pt;line-height:1.4;white-space:normal;}
+ .app-shell .doctor-claimed-cases tfoot {display:table-row-group;}
+ .app-shell .doctor-claimed-cases .claimed-case-claim-title {display:none;}
+ .app-shell .doctor-claimed-cases th.claimed-case-claim-column::after {content:"Status";}
+ .app-shell .doctor-claimed-cases .badge {font-size:7pt;padding:0;border:0;background:transparent;color:#20202a;white-space:normal;}
+}

@@ -1,0 +1,29 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<% const r = record || { active: 1, schoolIds: [] }; %>
+<form method="post" action="<%= record ? '/subjects/' + record.id : '/subjects' %>" class="panel reward-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <section class="form-section">
+    <div class="form-section-heading"><h2>Subject</h2><p>Credit hours are what a lecturer earns for teaching one class of this subject, unless changed when loading.</p></div>
+    <div class="form-grid">
+      <%- include('../../partials/field', { name: 'code', label: 'Course code', value: r.code, maxlength: 60, hint: 'Spaces are removed, e.g. BBA 1174 → BBA1174. Cross-listed codes can be joined with /.' }) %>
+      <%- include('../../partials/field', { name: 'name', label: 'Course name', value: r.name, maxlength: 200 }) %>
+      <%- include('../../partials/field', { name: 'credit_hours', label: 'Credit hours', type: 'number', step: '0.5', max: 40, value: r.credit_hours ?? '' }) %>
+      <%- include('../../partials/field', { name: 'level', label: 'Level', value: r.level, required: false, maxlength: 40, hint: 'Optional, e.g. Foundation, Diploma, Degree, Master, DBA.' }) %>
+      <label class="field checkbox-field"><span>Status</span><span class="checkbox-line"><input type="checkbox" name="active" value="1" <%= r.active ? 'checked' : '' %>> Available for new classes</span></label>
+    </div>
+  </section>
+  <section class="form-section">
+    <div class="form-section-heading"><h2>Offered to schools <span class="required" aria-hidden="true">*</span></h2><p>Choose every school that offers this subject. Admins of any of these schools can create classes for it.</p></div>
+    <fieldset class="choice-grid" aria-label="Schools offering this subject">
+      <% for (const s of schools) { %>
+        <label class="choice<%= s.locked ? ' is-locked' : '' %>"><input type="checkbox" name="school_ids" value="<%= s.id %>" <%= r.schoolIds.includes(s.id) ? 'checked' : '' %> <%= s.locked ? 'disabled' : '' %>><span><strong><%= s.code %></strong><small><%= s.name %><%= s.locked ? ' · managed by another admin' : '' %></small></span></label>
+      <% } %>
+    </fieldset>
+  </section>
+  <div class="form-actions">
+    <a class="button" href="/subjects">Cancel</a>
+    <button class="button button-primary" type="submit"><%- include('../../partials/icon', { name: 'check', size: 18 }) %><%= record ? 'Save subject' : 'Create subject' %></button>
+  </div>
+</form>
+<%- include('../../partials/foot') %>

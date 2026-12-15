@@ -1,0 +1,155 @@
+/* Generated: timetable placement on a 15-minute grid from 8:00 AM (column 2) to 10:00 PM. */
+@layer components {
+  .tt-s-2{grid-column-start:2;}
+  .tt-s-3{grid-column-start:3;}
+  .tt-s-4{grid-column-start:4;}
+  .tt-s-5{grid-column-start:5;}
+  .tt-s-6{grid-column-start:6;}
+  .tt-s-7{grid-column-start:7;}
+  .tt-s-8{grid-column-start:8;}
+  .tt-s-9{grid-column-start:9;}
+  .tt-s-10{grid-column-start:10;}
+  .tt-s-11{grid-column-start:11;}
+  .tt-s-12{grid-column-start:12;}
+  .tt-s-13{grid-column-start:13;}
+  .tt-s-14{grid-column-start:14;}
+  .tt-s-15{grid-column-start:15;}
+  .tt-s-16{grid-column-start:16;}
+  .tt-s-17{grid-column-start:17;}
+  .tt-s-18{grid-column-start:18;}
+  .tt-s-19{grid-column-start:19;}
+  .tt-s-20{grid-column-start:20;}
+  .tt-s-21{grid-column-start:21;}
+  .tt-s-22{grid-column-start:22;}
+  .tt-s-23{grid-column-start:23;}
+  .tt-s-24{grid-column-start:24;}
+  .tt-s-25{grid-column-start:25;}
+  .tt-s-26{grid-column-start:26;}
+  .tt-s-27{grid-column-start:27;}
+  .tt-s-28{grid-column-start:28;}
+  .tt-s-29{grid-column-start:29;}
+  .tt-s-30{grid-column-start:30;}
+  .tt-s-31{grid-column-start:31;}
+  .tt-s-32{grid-column-start:32;}
+  .tt-s-33{grid-column-start:33;}
+  .tt-s-34{grid-column-start:34;}
+  .tt-s-35{grid-column-start:35;}
+  .tt-s-36{grid-column-start:36;}
+  .tt-s-37{grid-column-start:37;}
+  .tt-s-38{grid-column-start:38;}
+  .tt-s-39{grid-column-start:39;}
+  .tt-s-40{grid-column-start:40;}
+  .tt-s-41{grid-column-start:41;}
+  .tt-s-42{grid-column-start:42;}
+  .tt-s-43{grid-column-start:43;}
+  .tt-s-44{grid-column-start:44;}
+  .tt-s-45{grid-column-start:45;}
+  .tt-s-46{grid-column-start:46;}
+  .tt-s-47{grid-column-start:47;}
+  .tt-s-48{grid-column-start:48;}
+  .tt-s-49{grid-column-start:49;}
+  .tt-s-50{grid-column-start:50;}
+  .tt-s-51{grid-column-start:51;}
+  .tt-s-52{grid-column-start:52;}
+  .tt-s-53{grid-column-start:53;}
+  .tt-s-54{grid-column-start:54;}
+  .tt-s-55{grid-column-start:55;}
+  .tt-s-56{grid-column-start:56;}
+  .tt-s-57{grid-column-start:57;}
+  .tt-w-1{grid-column-end:span 1;}
+  .tt-w-2{grid-column-end:span 2;}
+  .tt-w-3{grid-column-end:span 3;}
+  .tt-w-4{grid-column-end:span 4;}
+  .tt-w-5{grid-column-end:span 5;}
+  .tt-w-6{grid-column-end:span 6;}
+  .tt-w-7{grid-column-end:span 7;}
+  .tt-w-8{grid-column-end:span 8;}
+  .tt-w-9{grid-column-end:span 9;}
+  .tt-w-10{grid-column-end:span 10;}
+  .tt-w-11{grid-column-end:span 11;}
+  .tt-w-12{grid-column-end:span 12;}
+  .tt-w-13{grid-column-end:span 13;}
+  .tt-w-14{grid-column-end:span 14;}
+  .tt-w-15{grid-column-end:span 15;}
+  .tt-w-16{grid-column-end:span 16;}
+  .tt-w-17{grid-column-end:span 17;}
+  .tt-w-18{grid-column-end:span 18;}
+  .tt-w-19{grid-column-end:span 19;}
+  .tt-w-20{grid-column-end:span 20;}
+  .tt-w-21{grid-column-end:span 21;}
+  .tt-w-22{grid-column-end:span 22;}
+  .tt-w-23{grid-column-end:span 23;}
+  .tt-w-24{grid-column-end:span 24;}
+  .tt-w-25{grid-column-end:span 25;}
+  .tt-w-26{grid-column-end:span 26;}
+  .tt-w-27{grid-column-end:span 27;}
+  .tt-w-28{grid-column-end:span 28;}
+  .tt-w-29{grid-column-end:span 29;}
+  .tt-w-30{grid-column-end:span 30;}
+  .tt-w-31{grid-column-end:span 31;}
+  .tt-w-32{grid-column-end:span 32;}
+  .tt-w-33{grid-column-end:span 33;}
+  .tt-w-34{grid-column-end:span 34;}
+  .tt-w-35{grid-column-end:span 35;}
+  .tt-w-36{grid-column-end:span 36;}
+  .tt-w-37{grid-column-end:span 37;}
+  .tt-w-38{grid-column-end:span 38;}
+  .tt-w-39{grid-column-end:span 39;}
+  .tt-w-40{grid-column-end:span 40;}
+  .tt-w-41{grid-column-end:span 41;}
+  .tt-w-42{grid-column-end:span 42;}
+  .tt-w-43{grid-column-end:span 43;}
+  .tt-w-44{grid-column-end:span 44;}
+  .tt-w-45{grid-column-end:span 45;}
+  .tt-w-46{grid-column-end:span 46;}
+  .tt-w-47{grid-column-end:span 47;}
+  .tt-w-48{grid-column-end:span 48;}
+  .tt-w-49{grid-column-end:span 49;}
+  .tt-w-50{grid-column-end:span 50;}
+  .tt-w-51{grid-column-end:span 51;}
+  .tt-w-52{grid-column-end:span 52;}
+  .tt-w-53{grid-column-end:span 53;}
+  .tt-w-54{grid-column-end:span 54;}
+  .tt-w-55{grid-column-end:span 55;}
+  .tt-w-56{grid-column-end:span 56;}
+  .tt-r-1{grid-row:1;}
+  .tt-r-2{grid-row:2;}
+  .tt-r-3{grid-row:3;}
+  .tt-r-4{grid-row:4;}
+  .tt-r-5{grid-row:5;}
+  .tt-r-6{grid-row:6;}
+  .tt-r-7{grid-row:7;}
+  .tt-r-8{grid-row:8;}
+  .tt-r-9{grid-row:9;}
+  .tt-r-10{grid-row:10;}
+  .tt-r-11{grid-row:11;}
+  .tt-r-12{grid-row:12;}
+  .tt-r-13{grid-row:13;}
+  .tt-r-14{grid-row:14;}
+  .tt-r-15{grid-row:15;}
+  .tt-r-16{grid-row:16;}
+  .tt-r-17{grid-row:17;}
+  .tt-r-18{grid-row:18;}
+  .tt-r-19{grid-row:19;}
+  .tt-r-20{grid-row:20;}
+  .tt-r-21{grid-row:21;}
+  .tt-r-22{grid-row:22;}
+  .tt-r-23{grid-row:23;}
+  .tt-r-24{grid-row:24;}
+  .tt-r-25{grid-row:25;}
+  .tt-r-26{grid-row:26;}
+  .tt-r-27{grid-row:27;}
+  .tt-r-28{grid-row:28;}
+  .tt-r-29{grid-row:29;}
+  .tt-r-30{grid-row:30;}
+  .tt-r-31{grid-row:31;}
+  .tt-r-32{grid-row:32;}
+  .tt-r-33{grid-row:33;}
+  .tt-r-34{grid-row:34;}
+  .tt-r-35{grid-row:35;}
+  .tt-r-36{grid-row:36;}
+  .tt-r-37{grid-row:37;}
+  .tt-r-38{grid-row:38;}
+  .tt-r-39{grid-row:39;}
+  .tt-r-40{grid-row:40;}
+}

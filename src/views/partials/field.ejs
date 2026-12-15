@@ -1,0 +1,55 @@
+<label class="field" <%- locals.width ? 'data-wide="true"' : '' %>>
+  <span>
+    <%= label %>
+    <% if (locals.required !== false) { %>
+      <span class="required" aria-hidden="true">*</span>
+    <% } %>
+  </span>
+  <% if (locals.options) { %>
+    <select name="<%= name %>" <%= locals.required !== false ? 'required' : '' %>>
+      <option value="">Choose <%= label.toLowerCase() %></option>
+      <% for (const option of options) { %>
+        <option value="<%= option.value %>" <%= String(locals.value || '') === String(option.value) ? 'selected' : '' %>><%= option.label %></option>
+      <% } %>
+    </select>
+  <% } else if (locals.type === 'textarea') { %>
+    <textarea name="<%= name %>" rows="3" maxlength="<%= locals.maxlength || 2000 %>" <%= locals.required !== false ? 'required' : '' %>><%= locals.value || '' %></textarea>
+  <% } else if (locals.type === 'password') { %>
+    <% const inputId = 'field-' + name; %>
+    <div class="password-field">
+      <input
+        id="<%= inputId %>"
+        name="<%= name %>"
+        type="password"
+        value="<%= locals.value ?? '' %>"
+        autocomplete="new-password"
+        minlength="<%= locals.minlength || 12 %>"
+        maxlength="<%= locals.maxlength || 200 %>"
+        <%= locals.required !== false ? 'required' : '' %>
+      >
+      <button type="button" class="password-toggle icon-button" data-password-toggle aria-controls="<%= inputId %>" aria-label="Show password" aria-pressed="false">
+        <span data-password-show><%- include('icon', { name: 'eye', size: 19 }) %></span>
+        <span data-password-hide hidden><%- include('icon', { name: 'eye-off', size: 19 }) %></span>
+      </button>
+    </div>
+  <% } else { %>
+    <input
+      name="<%= name %>"
+      type="<%= locals.type || 'text' %>"
+      value="<%= locals.value ?? '' %>"
+      <%= locals.required !== false ? 'required' : '' %>
+      <% if (locals.type === 'number') { %>
+        min="<%= locals.min ?? 0 %>"
+        max="<%= locals.max ?? 999999999 %>"
+        step="<%= locals.step || '0.01' %>"
+      <% } %>
+      <% if (locals.type === 'date' && locals.past) { %>
+        max="<%= today %>"
+      <% } %>
+      maxlength="<%= locals.maxlength || 180 %>"
+    >
+  <% } %>
+  <% if (locals.hint) { %>
+    <small><%= hint %></small>
+  <% } %>
+</label>

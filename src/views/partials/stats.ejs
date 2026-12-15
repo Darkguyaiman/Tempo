@@ -1,0 +1,10 @@
+<dl class="statistics-cards" aria-label="Page statistics">
+  <% for (const stat of stats) { %>
+    <div class="statistic-card <%= stat.tone ? 'statistic-card-' + stat.tone : '' %>">
+      <span class="statistic-icon"><%- include('icon', { name: stat.icon || 'sigma', size: 20 }) %></span>
+      <dt><%= stat.label %><% if (stat.help) { %><%- include('dashboard-info', { label: stat.label, explanation: stat.help }) %><% } %></dt>
+      <dd class="<%= stat.text ? 'statistic-text' : '' %>"><% if (stat.href) { %><a class="statistic-value-link" href="<%= stat.href %>" aria-label="<%= stat.label %>: <%= stat.value %>"><%= stat.value %></a><% } else { %><%= stat.value %><% } %></dd>
+      <% if (stat.note) { %><span class="stat-note"><%= stat.note %></span><% } %>
+    </div>
+  <% } %>
+</dl>

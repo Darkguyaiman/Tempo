@@ -1,0 +1,75 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { action: editable ? { href: '/classes/' + record.id + '/edit', label: 'Edit class', icon: 'pencil' } : null }) %>
+<% const loadedCredits = assignments.reduce((t, a) => t + Number(a.credit_hours), 0); %>
+<div class="detail-grid">
+  <div>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Class details</h2><p><%= record.semester_code %></p></div><%- include('../../partials/status', { status: record.status }) %></div>
+      <dl class="detail-list">
+        <div><dt>Subject</dt><dd><%= record.subject_code %> · <%= record.subject_name %></dd></div>
+        <div><dt>Credit hours</dt><dd><%= credits(record.credit_hours) %></dd></div>
+        <div><dt>Section</dt><dd><%= record.section || '—' %></dd></div>
+        <div><dt>Offered to</dt><dd><%= record.school_codes || '—' %></dd></div>
+        <div><dt>Mode</dt><dd><%= MODES[record.mode] %></dd></div>
+        <div><dt>Programmes</dt><dd><%= record.programmes || '—' %></dd></div>
+        <div><dt>Students</dt><dd><%= record.student_count %><% if (record.room_capacity && !record.room_online && record.student_count > record.room_capacity) { %> <span class="warn-text">· exceeds room capacity of <%= record.room_capacity %></span><% } %></dd></div>
+        <div><dt>Schedule</dt><dd><%= schedule(record) %></dd></div>
+        <div><dt>Room</dt><dd><%= record.room_code ? record.room_code + ' · ' + record.room_type + ' · ' + record.room_capacity + ' seats' : '—' %></dd></div>
+        <% if (record.notes) { %><div><dt>Notes</dt><dd><%= record.notes %></dd></div><% } %>
+      </dl>
+    </section>
+    <section class="panel section-spacer">
+      <div class="panel-heading"><div><h2>Loaded lecturers</h2><p><%= assignments.length %> lecturer<%= assignments.length === 1 ? '' : 's' %> · <%= credits(loadedCredits) %> credits awarded in total</p></div></div>
+      <% if (assignments.length) { %>
+        <div class="table-wrap"><table data-controls-skip>
+          <thead><tr><th>Lecturer</th><th>School</th><th>Role</th><th class="numeric">Credits</th><th>Loaded by</th><th class="table-actions">Actions</th></tr></thead>
+          <tbody>
+            <% for (const a of assignments) { %>
+              <tr>
+                <td><a class="table-link" href="/lecturers/<%= a.lecturer_id %>?semester=<%= record.semester_id %>"><%= a.lecturer_name %></a><span class="cell-subtitle"><%= EMPLOYMENT[a.employment_type] %></span></td>
+                <td><%= a.school_code %></td>
+                <td><%- include('../../partials/status', { status: a.role }) %></td>
+                <td class="numeric"><strong><%= credits(a.credit_hours) %></strong></td>
+                <td><%= a.assigned_by_name || '—' %><span class="cell-subtitle"><%= formatDateTime(a.assigned_at) %></span></td>
+                <td class="table-actions"><% if (canRemove(a)) { %><form method="post" action="/assignments/<%= a.id %>/remove"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="icon-button table-action" aria-label="Remove <%= a.lecturer_name %> from this class" data-confirm="Remove <%= a.lecturer_name %> from this class? Their loaded credits drop by <%= credits(a.credit_hours) %>."><%- include('../../partials/icon', { name: 'x', size: 18 }) %></button></form><% } %></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table></div>
+      <% } else { %>
+        <%- include('../../partials/empty', { icon: 'user-plus', heading: 'No lecturer loaded', message: editable ? 'Load a lecturer using the panel on the right.' : 'No lecturer has been loaded into this class yet.' }) %>
+      <% } %>
+    </section>
+  </div>
+  <aside class="panel action-panel">
+    <div class="panel-heading"><h2>Next actions</h2></div>
+    <% if (editable && record.status === 'open') { %>
+      <div class="action-forms">
+        <details class="action-disclosure" open>
+          <summary><%- include('../../partials/icon', { name: 'user-plus', size: 18 }) %>Load a lecturer<%- include('../../partials/icon', { name: 'chevron-down', size: 16 }) %></summary>
+          <form method="post" action="/classes/<%= record.id %>/lecturers">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <%- include('../../partials/field', { name: 'lecturer_id', label: 'Lecturer', options: candidates.map(l => ({ value: l.id, label: l.name + ' · ' + l.school_code })), hint: candidates.length ? 'Lecturers from your schools who are not already loaded.' : 'Every lecturer you manage is already loaded.' }) %>
+            <%- include('../../partials/field', { name: 'credit_hours', label: 'Credits awarded', type: 'number', step: '0.5', max: 40, value: credits(record.credit_hours), hint: 'Defaults to the subject’s credit hours. Lower it for shared teaching if your policy splits credits.' }) %>
+            <%- include('../../partials/field', { name: 'role', label: 'Role', value: assignments.length ? 'co_teacher' : 'lead', options: [{ value: 'lead', label: 'Lead lecturer' }, { value: 'co_teacher', label: 'Co-teacher (pair teaching)' }] }) %>
+            <button class="button button-primary" type="submit"><%- include('../../partials/icon', { name: 'check', size: 18 }) %>Load lecturer</button>
+          </form>
+        </details>
+        <details class="action-disclosure">
+          <summary><%- include('../../partials/icon', { name: 'circle-slash', size: 18 }) %>Cancel class<%- include('../../partials/icon', { name: 'chevron-down', size: 16 }) %></summary>
+          <form method="post" action="/classes/<%= record.id %>/cancel">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <p class="muted">Cancelled classes stay on record but their credits stop counting. You can restore them later.</p>
+            <button class="button button-danger" type="submit" data-confirm="Cancel this class? Its credits will no longer count for the loaded lecturers.">Cancel class</button>
+          </form>
+        </details>
+      </div>
+    <% } else if (editable && record.status === 'cancelled') { %>
+      <div class="action-forms"><form class="action-inline" method="post" action="/classes/<%= record.id %>/restore"><input type="hidden" name="_csrf" value="<%= csrf %>"><p class="muted">This class is cancelled. Restoring it counts its credits again.</p><button class="button button-primary" type="submit">Restore class</button></form></div>
+    <% } else { %>
+      <div class="action-empty"><%- include('../../partials/icon', { name: record.semester_status === 'closed' ? 'lock' : 'eye', size: 26 }) %><p><%= record.semester_status === 'closed' ? 'The semester is closed. Loading is frozen.' : 'You can view this class. Its subject is offered by schools you do not manage.' %></p></div>
+    <% } %>
+    <% if (canDelete) { %><p class="action-note">Super Admin: <a class="text-link" href="/delete/class/<%= record.id %>">permanently delete this class</a>.</p><% } %>
+  </aside>
+</div>
+<%- include('../../partials/foot') %>

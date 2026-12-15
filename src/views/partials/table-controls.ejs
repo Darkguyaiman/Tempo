@@ -1,0 +1,10 @@
+<form class="records-filters table-controls" data-table-controls inert>
+  <div class="filter-search-row">
+    <label class="table-search"><span class="sr-only">Search this table</span><input type="search" placeholder="Search records…" aria-label="Search this table"></label>
+    <button class="icon-button table-action" type="submit" aria-label="Search"><%- include('icon',{name:'search',size:18}) %></button>
+    <button class="icon-button table-action" type="button" aria-label="Clear search and filters" data-clear-filters hidden><%- include('icon',{name:'rotate-ccw',size:18}) %></button>
+    <% if(!locals.tableHasExport){ %><button class="button export-excel" type="button" aria-label="Export Excel" title="Export Excel"><%- include('icon',{name:'file-spreadsheet',size:18}) %></button><% } %>
+    <button class="button" type="button" data-table-filter-trigger aria-haspopup="dialog"><%- include('icon',{name:'sliders-horizontal',size:18}) %><span>Filters</span></button>
+  </div>
+  <div class="filter-fields"></div>
+</form>

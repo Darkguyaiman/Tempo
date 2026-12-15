@@ -1,0 +1,28 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<% const r = record || { status: 'planning', required_credits: settings.required_credits, part_time_required_credits: settings.part_time_required_credits }; %>
+<form method="post" action="<%= record ? '/semesters/' + record.id : '/semesters' %>" class="panel reward-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <section class="form-section">
+    <div class="form-section-heading"><h2>Semester</h2><p>The order of semesters is set by their start dates. Balances carry from one to the next in that order.</p></div>
+    <div class="form-grid">
+      <%- include('../../partials/field', { name: 'code', label: 'Code', value: r.code, maxlength: 30, hint: 'Short and unique, e.g. AUG2025.' }) %>
+      <%- include('../../partials/field', { name: 'name', label: 'Name', value: r.name, maxlength: 120, hint: 'e.g. August – December 2025' }) %>
+      <%- include('../../partials/field', { name: 'status', label: 'Status', value: r.status, options: [{ value: 'planning', label: 'Planning' }, { value: 'active', label: 'Active' }], hint: 'Use Close on the semester page to freeze balances.' }) %>
+      <%- include('../../partials/field', { name: 'start_date', label: 'Start date', type: 'date', value: r.start_date }) %>
+      <%- include('../../partials/field', { name: 'end_date', label: 'End date', type: 'date', value: r.end_date }) %>
+    </div>
+  </section>
+  <section class="form-section">
+    <div class="form-section-heading"><h2>Credit requirement</h2><p>Starts from the load policy (<%= credits(settings.required_credits) %> credits). Changing the policy later does not alter this semester unless you choose to apply it.</p></div>
+    <div class="form-grid">
+      <%- include('../../partials/field', { name: 'required_credits', label: 'Required credits (full-time)', type: 'number', step: '0.5', max: 200, value: r.required_credits }) %>
+      <%- include('../../partials/field', { name: 'part_time_required_credits', label: 'Required credits (part-time)', type: 'number', step: '0.5', max: 200, value: r.part_time_required_credits, hint: '0 means part-timers never build up debt.' }) %>
+    </div>
+  </section>
+  <div class="form-actions">
+    <a class="button" href="<%= record ? '/semesters/' + record.id : '/semesters' %>">Cancel</a>
+    <button class="button button-primary" type="submit"><%- include('../../partials/icon', { name: 'check', size: 18 }) %><%= record ? 'Save semester' : 'Create semester' %></button>
+  </div>
+</form>
+<%- include('../../partials/foot') %>

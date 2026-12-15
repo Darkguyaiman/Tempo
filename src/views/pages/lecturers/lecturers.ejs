@@ -1,0 +1,41 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header', { semesterPicker: true, action: { href: '/lecturers/new', label: 'Add lecturer', icon: 'user-plus' } }) %>
+<section class="panel unified-records">
+  <div class="panel-heading">
+    <div><h2>Lecturers</h2><p><%= lecturers.length %> lecturers<%= semester ? ' · balances for ' + semester.code : '' %></p></div>
+    <form class="inline-filters" method="get" action="/lecturers" data-auto-submit-form>
+      <label><span class="sr-only">School</span><select name="school" data-auto-submit aria-label="School"><option value="">All schools</option><% for (const s of schools) { %><option value="<%= s.id %>" <%= schoolId === s.id ? 'selected' : '' %>><%= s.name %></option><% } %></select></label>
+    </form>
+  </div>
+  <% if (lecturers.length) { %>
+    <%- include('../../partials/table-controls') %>
+    <div class="table-wrap">
+      <table data-paginate>
+        <thead><tr><th>Lecturer</th><th>School</th><th data-filter="select">Type</th><th class="numeric">Target</th><th class="numeric">Loaded</th><th class="numeric">Balance</th><th>Sign-in</th><th>State</th><th class="table-actions">Actions</th></tr></thead>
+        <tbody>
+          <% for (const l of lecturers) { %>
+            <tr class="<%= l.active ? '' : 'is-muted' %>">
+              <td><a class="table-link" href="/lecturers/<%= l.id %>"><%= l.name %></a><span class="cell-subtitle"><%= [l.staff_no, l.email].filter(Boolean).join(' · ') || 'No staff number or email' %></span></td>
+              <td><%= l.school_code %></td>
+              <td><%= EMPLOYMENT[l.employment_type] %><% if (l.required_credits_override !== null) { %><span class="cell-subtitle">Custom requirement: <%= credits(l.required_credits_override) %></span><% } %></td>
+              <td class="numeric"><%= l.load ? credits(l.load.target) : '—' %></td>
+              <td class="numeric"><%= l.load ? credits(l.load.loaded + l.load.adjustment) : '—' %></td>
+              <td class="numeric"><%- l.load ? include('../../partials/balance', { value: l.load.closing }) : '—' %></td>
+              <td><%= l.user_id ? (l.user_active ? 'Has account' : 'Account disabled') : 'No account' %></td>
+              <td><%- include('../../partials/status', { status: l.active ? 'active' : 'inactive' }) %></td>
+              <td class="table-actions">
+                <a class="icon-button table-action" href="/lecturers/<%= l.id %>/edit" aria-label="Edit <%= l.name %>"><%- include('../../partials/icon', { name: 'pencil', size: 18 }) %></a>
+                <% if (!l.user_id) { %><a class="icon-button table-action" href="/settings/users/new?lecturer=<%= l.id %>" aria-label="Create sign-in for <%= l.name %>"><%- include('../../partials/icon', { name: 'key-round', size: 18 }) %></a><% } %>
+                <%- include('../../partials/delete-link', { type: 'lecturer', id: l.id, label: l.name }) %>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <%- include('../../partials/table-pagination') %>
+  <% } else { %>
+    <%- include('../../partials/empty', { icon: 'graduation-cap', heading: 'No lecturers yet', message: 'Add the lecturers of your schools. Each belongs to exactly one school.', href: '/lecturers/new', label: 'Add lecturer' }) %>
+  <% } %>
+</section>
+<%- include('../../partials/foot') %>

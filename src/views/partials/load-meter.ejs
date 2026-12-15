@@ -1,0 +1,2 @@
+<% const target = Math.max(Number(locals.target) || 0, 0); const loaded = Number(locals.loaded) || 0; const state = target === 0 ? (loaded ? 'is-over' : 'is-met') : loaded > target ? 'is-over' : loaded >= target ? 'is-met' : ''; %>
+<progress class="load-meter <%= state %>" max="<%= Math.max(target, loaded, 0.01) %>" value="<%= Math.min(loaded, Math.max(target, loaded)) %>" aria-label="<%= credits(loaded) %> of <%= credits(target) %> credits"></progress>

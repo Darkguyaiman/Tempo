@@ -1,0 +1,11 @@
+<nav class="settings-nav" aria-label="Settings sections">
+  <a href="/settings" class="settings-back">All settings</a>
+  <% for (const group of [...new Set(Object.values(sections).map(s => s.group))]) { %>
+    <div class="settings-nav-group">
+      <span><%= group %></span>
+      <% for (const [key, entry] of Object.entries(sections).filter(([, e]) => e.group === group)) { %>
+        <a href="/settings/<%= key %>" <%- section === key ? 'aria-current="page"' : '' %>><%= entry.label %></a>
+      <% } %>
+    </div>
+  <% } %>
+</nav>
